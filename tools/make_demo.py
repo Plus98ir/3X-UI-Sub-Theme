@@ -96,29 +96,43 @@ AFTER = """
 </body>"""
 
 
-def main() -> int:
-    html = SRC.read_text(encoding="utf-8")
+def build_one(src: Path, out: Path) -> int:
+    html = src.read_text(encoding="utf-8")
     title_tpl = "{{ if .subTitle }}{{ .subTitle }}{{ else }}Subscription{{ end }}"
     if html.count(title_tpl) != 2:
-        print("unexpected template: title block count changed", file=sys.stderr)
+        print(f"unexpected template in {src}: title block count changed", file=sys.stderr)
         return 1
     html = html.replace(title_tpl, DATA["subTitle"])
     html, n = re.subn(r"<noscript>.*?</noscript>",
                       "<noscript><div class=\"card\">Demo needs JavaScript.</div></noscript>",
                       html, count=1, flags=re.S)
     if n != 1:
-        print("unexpected template: <noscript> block not found", file=sys.stderr)
+        print(f"unexpected template in {src}: <noscript> block not found", file=sys.stderr)
         return 1
     data_js = json.dumps(DATA, ensure_ascii=False).replace("</", "<\\/")
     html = html.replace("window.__SUB_DATA__ = {{ . }};", "window.__SUB_DATA__ = " + data_js + ";" + STUB, 1)
     html = html.replace("</body>", AFTER, 1)
     html = html.replace("<head>", "<head>\n  <meta name=\"robots\" content=\"noindex\" />", 1)
     if "{{" in html:
-        print("template tags left in demo: " + html[html.index("{{"):][:60], file=sys.stderr)
+        print(f"template tags left in {out}: " + html[html.index("{{"):][:60], file=sys.stderr)
         return 1
-    OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(html, encoding="utf-8", newline="\n")
-    print(f"wrote {OUT.relative_to(ROOT)} ({len(html)} bytes)")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(html, encoding="utf-8", newline="\n")
+    print(f"wrote {out.relative_to(ROOT)} ({len(html)} bytes)")
+    return 0
+
+
+def main() -> int:
+    targets = [(SRC, OUT)]
+    themes_dir = ROOT / "themes"
+    if themes_dir.is_dir():
+        for sub in sorted(themes_dir.glob("*/sub.html")):
+            slug = sub.parent.name
+            targets.append((sub, ROOT / "docs" / "demo" / slug / "index.html"))
+    for src, out in targets:
+        rc = build_one(src, out)
+        if rc != 0:
+            return rc
     return 0
 
 

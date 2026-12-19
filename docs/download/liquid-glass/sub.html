@@ -1,0 +1,2404 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="color-scheme" content="dark light" />
+  <title>{{ if .subTitle }}{{ .subTitle }}{{ else }}Subscription{{ end }}</title>
+  <style>
+:root {
+      --bg: #050811;
+      --bg-elevated: linear-gradient(155deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.04) 52%, rgba(255, 255, 255, 0.07) 100%);
+      --bg-card-solid: #0c1322;
+      --bg-subtle: rgba(255, 255, 255, 0.055);
+      --bg-subtle-hover: rgba(255, 255, 255, 0.11);
+      --border: rgba(255, 255, 255, 0.14);
+      --border-strong: rgba(255, 255, 255, 0.28);
+      --rim-top: rgba(255, 255, 255, 0.34);
+      --rim-bottom: rgba(255, 255, 255, 0.06);
+      --text: #f8fafc;
+      --text-secondary: rgba(226, 232, 240, 0.78);
+      --text-muted: rgba(148, 163, 184, 0.78);
+      --accent: #38bdf8;
+      --accent-2: #60a5fa;
+      --accent-3: #34d399;
+      --accent-soft: rgba(56, 189, 248, 0.16);
+      --accent-glow: rgba(56, 189, 248, 0.38);
+      --ok: #34d399;
+      --ok-soft: rgba(52, 211, 153, 0.16);
+      --warn: #fbbf24;
+      --warn-soft: rgba(251, 191, 36, 0.16);
+      --danger: #fb7185;
+      --danger-soft: rgba(251, 113, 133, 0.16);
+      --purple: #c084fc;
+      --purple-soft: rgba(192, 132, 252, 0.16);
+      --shadow-lg: 0 30px 80px -20px rgba(0, 0, 0, 0.65), 0 2px 12px -2px rgba(0, 0, 0, 0.4);
+      --shadow-sm: 0 10px 28px -8px rgba(0, 0, 0, 0.45);
+      --radius-xl: 28px;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --glass-blur: blur(36px) saturate(190%);
+      --font-sans: 'Vazirmatn', 'IRANSansX', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', system-ui, Tahoma, sans-serif;
+      --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace;
+    }
+
+    [data-theme="light"] {
+      --bg: #e9eff8;
+      --bg-elevated: linear-gradient(155deg, rgba(255, 255, 255, 0.82) 0%, rgba(255, 255, 255, 0.58) 55%, rgba(255, 255, 255, 0.72) 100%);
+      --bg-card-solid: #ffffff;
+      --bg-subtle: rgba(255, 255, 255, 0.56);
+      --bg-subtle-hover: rgba(255, 255, 255, 0.85);
+      --border: rgba(255, 255, 255, 0.72);
+      --border-strong: rgba(15, 23, 42, 0.18);
+      --rim-top: rgba(255, 255, 255, 0.96);
+      --rim-bottom: rgba(15, 23, 42, 0.08);
+      --text: #0b1220;
+      --text-secondary: #334155;
+      --text-muted: #52637a;
+      --accent: #0284c7;
+      --accent-2: #2563eb;
+      --accent-3: #059669;
+      --accent-soft: rgba(2, 132, 199, 0.13);
+      --accent-glow: rgba(2, 132, 199, 0.28);
+      --ok: #059669;
+      --ok-soft: rgba(5, 150, 105, 0.13);
+      --warn: #d97706;
+      --warn-soft: rgba(217, 119, 6, 0.13);
+      --danger: #e11d48;
+      --danger-soft: rgba(225, 29, 72, 0.13);
+      --purple: #7c3aed;
+      --purple-soft: rgba(124, 58, 237, 0.13);
+      --shadow-lg: 0 28px 70px -20px rgba(15, 23, 42, 0.16), 0 4px 16px -4px rgba(15, 23, 42, 0.06);
+      --shadow-sm: 0 8px 24px -6px rgba(15, 23, 42, 0.1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--font-sans);
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      font-variant-numeric: tabular-nums;
+      transition: background-color 0.3s ease, color 0.3s ease;
+      overflow-x: hidden;
+    }
+
+    /* Spatial Optical Orbs Backdrop */
+    .bg-mesh {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      background-image:
+        radial-gradient(760px 520px at 14% -8%, rgba(56, 189, 248, 0.28), transparent 62%),
+        radial-gradient(640px 480px at 88% 6%, rgba(96, 165, 250, 0.22), transparent 60%),
+        radial-gradient(680px 480px at 78% 92%, rgba(52, 211, 153, 0.16), transparent 65%),
+        radial-gradient(540px 420px at 18% 84%, rgba(129, 140, 248, 0.16), transparent 68%);
+      animation: liquidFloat 18s ease-in-out infinite alternate;
+    }
+
+    [data-theme="light"] .bg-mesh {
+      background-image:
+        radial-gradient(760px 520px at 14% -8%, rgba(56, 189, 248, 0.32), transparent 64%),
+        radial-gradient(640px 480px at 88% 6%, rgba(99, 102, 241, 0.2), transparent 62%),
+        radial-gradient(680px 480px at 78% 92%, rgba(52, 211, 153, 0.22), transparent 65%),
+        radial-gradient(540px 420px at 18% 84%, rgba(14, 165, 233, 0.18), transparent 68%);
+    }
+
+    @keyframes liquidFloat {
+      0% { transform: scale(1) translate3d(0, 0, 0); }
+      100% { transform: scale(1.04) translate3d(0, -10px, 0); }
+    }
+
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.08), transparent 55%);
+    }
+
+    .shell {
+      width: 100%;
+      max-width: 100%;
+      margin: 0 auto;
+      padding: 26px clamp(24px, 4.5vw, 84px) 56px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* Liquid Glass Card */
+    .card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      box-shadow:
+        var(--shadow-lg),
+        inset 0 1px 0 0 var(--rim-top),
+        inset 0 -1px 0 0 var(--rim-bottom);
+      padding: 26px 30px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(520px 180px at 22% 0%, rgba(255, 255, 255, 0.14), transparent 70%);
+      pointer-events: none;
+    }
+
+    /* Floating Glass Topbar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding: 14px 20px;
+      border-radius: 999px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      box-shadow: var(--shadow-sm), inset 0 1px 0 var(--rim-top);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      min-width: 0;
+      flex: 1 1 240px;
+    }
+
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.15rem;
+      flex-shrink: 0;
+      box-shadow: 0 8px 24px -4px var(--accent-glow), inset 0 1.5px 2px rgba(255, 255, 255, 0.55);
+    }
+
+    .brand-meta {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .brand-title-row {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex-wrap: wrap;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 1.12rem;
+      font-weight: 780;
+      letter-spacing: -0.015em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+
+    .brand-sub {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+      font-size: 0.79rem;
+      color: var(--text-secondary);
+    }
+
+    .sid-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+      max-width: 240px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .sid-pill:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+      background: var(--bg-subtle-hover);
+      transform: translateY(-1px);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 680;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .live-pill.is-online {
+      background: var(--ok-soft);
+      border-color: rgba(52, 211, 153, 0.36);
+      color: var(--ok);
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .live-pill.is-online .live-dot {
+      background: var(--ok);
+      animation: pulse-dot 2.1s infinite;
+    }
+
+    @keyframes pulse-dot {
+      0% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.65); }
+      70% { box-shadow: 0 0 0 7px rgba(52, 211, 153, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
+    }
+
+    /* Tactile Optical Glass Buttons */
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 620;
+      padding: 9px 15px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      text-decoration: none;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      background: var(--bg-subtle-hover);
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+
+    .btn:active { transform: scale(0.96); }
+
+    .btn:focus-visible, .tab-btn:focus-visible, .plat-btn:focus-visible, .sid-pill:focus-visible, .search-input:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .btn-icon {
+      width: 38px;
+      height: 38px;
+      padding: 0;
+      border-radius: 50%;
+    }
+
+    .btn-sm {
+      padding: 6px 13px;
+      font-size: 0.79rem;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
+      border-color: rgba(255, 255, 255, 0.32);
+      color: #ffffff;
+      box-shadow: 0 10px 26px -6px var(--accent-glow), inset 0 1px 1px rgba(255, 255, 255, 0.45);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
+      filter: brightness(1.08);
+      border-color: rgba(255, 255, 255, 0.48);
+      box-shadow: 0 14px 30px -6px var(--accent-glow), inset 0 1px 1px rgba(255, 255, 255, 0.55);
+    }
+
+    .btn-ghost { background: transparent; }
+    .is-spinning svg { animation: spin 0.75s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Announcement Banner */
+    .announce {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 20px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(135deg, var(--accent-soft), rgba(255, 255, 255, 0.04));
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+      color: var(--text);
+      font-size: 0.88rem;
+      line-height: 1.55;
+    }
+
+    .announce-icon { color: var(--accent); flex-shrink: 0; display: inline-flex; }
+    .announce-text { white-space: pre-wrap; word-break: break-word; margin: 0; flex: 1; }
+
+    /* Spatial Hero Section */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 214px 1fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .ring-wrap {
+      position: relative;
+      width: 192px;
+      height: 192px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 25%, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.02));
+      border: 1px solid var(--border);
+      box-shadow: inset 0 1px 0 var(--rim-top), 0 18px 40px -16px rgba(0, 0, 0, 0.45);
+    }
+
+    .ring-svg {
+      width: 176px;
+      height: 176px;
+      transform: rotate(-90deg);
+      filter: drop-shadow(0 0 14px var(--accent-glow));
+    }
+
+    .ring-track {
+      fill: none;
+      stroke: rgba(148, 163, 184, 0.16);
+      stroke-width: 11;
+    }
+
+    .ring-fill {
+      fill: none;
+      stroke-width: 11;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 0.8s cubic-bezier(0.22, 1, 0.36, 1), stroke 0.3s ease;
+    }
+
+    .ring-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 18px;
+    }
+
+    .ring-pct {
+      font-size: 1.85rem;
+      font-weight: 840;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+    }
+
+    .ring-lbl {
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+      margin-top: 4px;
+      font-weight: 640;
+    }
+
+    .hero-info {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .hero-badges {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid transparent;
+    }
+
+    .badge-ok { background: var(--ok-soft); color: var(--ok); border-color: rgba(52, 211, 153, 0.28); }
+    .badge-warn { background: var(--warn-soft); color: var(--warn); border-color: rgba(251, 191, 36, 0.28); }
+    .badge-danger { background: var(--danger-soft); color: var(--danger); border-color: rgba(251, 113, 133, 0.28); }
+    .badge-purple { background: var(--purple-soft); color: var(--purple); border-color: rgba(192, 132, 252, 0.28); }
+    .badge-neutral { background: var(--bg-subtle); color: var(--text-secondary); border-color: var(--border); }
+
+    .hero-metric {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .hero-metric-kicker {
+      font-size: 0.81rem;
+      color: var(--text-secondary);
+      font-weight: 620;
+    }
+
+    .hero-metric-val {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .hero-num {
+      font-size: 2.65rem;
+      font-weight: 860;
+      line-height: 1.05;
+      letter-spacing: -0.035em;
+    }
+
+    .hero-unit {
+      font-size: 1.12rem;
+      font-weight: 750;
+      color: var(--accent);
+    }
+
+    .hero-sub {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .stat-box {
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+      transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+    }
+
+    .stat-box:hover {
+      background: var(--bg-subtle-hover);
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+
+    .stat-k {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .stat-v {
+      font-size: 0.9rem;
+      font-weight: 740;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Quick Action Bar */
+    .quick-dock {
+      margin-top: 20px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .quick-url-wrap {
+      flex: 1 1 260px;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.22);
+      border: 1px solid var(--border);
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.18);
+    }
+
+    [data-theme="light"] .quick-url-wrap {
+      background: rgba(255, 255, 255, 0.65);
+      box-shadow: inset 0 1px 4px rgba(15, 23, 42, 0.06);
+    }
+
+    .quick-url-text {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .quick-btns {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Segmented Liquid Glass Tabs */
+    .tabs-bar {
+      display: flex;
+      gap: 6px;
+      padding: 6px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      box-shadow: var(--shadow-sm), inset 0 1px 0 var(--rim-top);
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .tabs-bar::-webkit-scrollbar { display: none; }
+
+    .tab-btn {
+      flex: 1 1 0;
+      min-width: fit-content;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.87rem;
+      font-weight: 660;
+      padding: 11px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      white-space: nowrap;
+    }
+
+    .tab-btn:hover { color: var(--text); background: var(--bg-subtle); }
+
+    .tab-btn.is-active {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.24), rgba(96, 165, 250, 0.18));
+      border-color: rgba(255, 255, 255, 0.26);
+      color: var(--text);
+      box-shadow: 0 8px 22px -8px var(--accent-glow), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+
+    [data-theme="light"] .tab-btn.is-active {
+      background: #ffffff;
+      border-color: rgba(2, 132, 199, 0.24);
+      color: var(--accent);
+      box-shadow: 0 6px 18px -6px rgba(15, 23, 42, 0.14);
+    }
+
+    .tab-btn.is-active svg { color: var(--accent); }
+
+    .tab-count {
+      font-size: 0.72rem;
+      font-weight: 760;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .tab-panel { display: none; animation: fadeUp 0.24s cubic-bezier(0.22, 1, 0.36, 1); }
+    .tab-panel.is-active { display: block; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Platform Switcher */
+    .platform-pills {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .plat-btn {
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 650;
+      padding: 8px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.18s ease;
+    }
+
+    .plat-btn:hover { color: var(--text); border-color: var(--border-strong); background: var(--bg-subtle-hover); }
+
+    .plat-btn.is-active {
+      background: var(--accent-soft);
+      border-color: rgba(56, 189, 248, 0.45);
+      color: var(--accent);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    }
+
+    /* App Cards Grid */
+    .apps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 13px;
+    }
+
+    .apps-grid.is-4col { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+    .app-card {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      padding: 15px 16px;
+      border-radius: var(--radius-lg);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .app-card:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-subtle-hover);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-sm), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    }
+
+    .app-ico {
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.96rem;
+      color: #ffffff;
+      flex-shrink: 0;
+      box-shadow: 0 6px 14px -4px rgba(0, 0, 0, 0.3);
+    }
+
+    .app-meta { flex: 1; min-width: 0; }
+    .app-name { font-size: 0.93rem; font-weight: 720; color: var(--text); }
+    .app-desc { font-size: 0.75rem; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .app-card.is-featured {
+      grid-column: 1 / -1;
+      padding: 16px 18px;
+      border-color: rgba(249, 115, 22, 0.48);
+      background: linear-gradient(135deg, rgba(249, 115, 22, 0.15), rgba(56, 189, 248, 0.05) 65%), var(--bg-subtle);
+    }
+
+    .app-card.is-featured:hover { border-color: rgba(249, 115, 22, 0.72); }
+
+    .app-card.is-featured .app-ico {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: #ffffff;
+      box-shadow: 0 8px 20px -6px rgba(249, 115, 22, 0.55);
+    }
+
+    .app-card.is-featured .app-ico svg { width: 30px; height: 30px; }
+    .app-card.is-featured .app-name { display: flex; align-items: center; gap: 8px; font-size: 1.02rem; }
+    .app-card.is-featured .app-desc { white-space: normal; }
+
+    .app-badge {
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.69rem;
+      font-weight: 740;
+      background: rgba(249, 115, 22, 0.18);
+      color: #fb923c;
+    }
+
+    [data-theme="light"] .app-badge { color: #c2410c; }
+
+    .app-actions { display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .app-actions .btn-icon { width: 34px; height: 34px; }
+
+    .app-tip {
+      margin-top: 15px;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      background: var(--bg-subtle);
+      border: 1px dashed var(--border-strong);
+      font-size: 0.81rem;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    /* Links & Config Rows */
+    .links-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 340px;
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .links-layout > * { min-width: 0; }
+    .links-layout .qr-inline-card { margin-top: 0; flex-direction: column; justify-content: center; text-align: center; }
+
+    .rows-stack { display: flex; flex-direction: column; gap: 11px; }
+
+    #configs-list.rows-stack {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 11px;
+    }
+
+    .link-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 15px;
+      border-radius: var(--radius-lg);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      min-width: 0;
+      transition: border-color 0.18s ease, background 0.18s ease, transform 0.18s ease;
+    }
+
+    .link-row:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-subtle-hover);
+      transform: translateY(-1px);
+    }
+
+    .link-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+    .link-title { font-size: 0.91rem; font-weight: 700; color: var(--text); text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .link-title:hover { color: var(--accent); }
+    .link-sub { font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .link-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+
+    .tag-group { display: inline-flex; align-items: center; gap: 5px; flex-wrap: wrap; flex-shrink: 0; }
+    .tag { font-size: 0.69rem; font-weight: 750; padding: 3px 9px; border-radius: 999px; letter-spacing: 0.03em; text-transform: uppercase; white-space: nowrap; }
+    .tag-blue { background: rgba(59, 130, 246, 0.18); color: #60a5fa; }
+    .tag-cyan { background: rgba(56, 189, 248, 0.18); color: #38bdf8; }
+    .tag-green { background: var(--ok-soft); color: var(--ok); }
+    .tag-purple { background: var(--purple-soft); color: #c084fc; }
+    .tag-amber { background: var(--warn-soft); color: #fbbf24; }
+    .tag-rose { background: var(--danger-soft); color: #fb7185; }
+
+    [data-theme="light"] .tag-blue { color: #2563eb; }
+    [data-theme="light"] .tag-cyan { color: #0284c7; }
+    [data-theme="light"] .tag-purple { color: #7c3aed; }
+    [data-theme="light"] .tag-amber { color: #b45309; }
+    [data-theme="light"] .tag-rose { color: #be123c; }
+
+    .qr-inline-card {
+      margin-top: 14px;
+      padding: 20px;
+      border-radius: var(--radius-lg);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .qr-frame {
+      background: #ffffff;
+      padding: 12px;
+      border-radius: 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
+      flex-shrink: 0;
+    }
+
+    .qr-frame svg { display: block; }
+
+    .configs-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .search-box { flex: 1 1 220px; position: relative; display: flex; align-items: center; }
+    .search-box svg { position: absolute; inset-inline-start: 14px; color: var(--text-muted); pointer-events: none; }
+
+    .search-input {
+      width: 100%;
+      padding: 10px 14px;
+      padding-inline-start: 38px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.84rem;
+      outline: none;
+      transition: border-color 0.18s ease, background 0.18s ease;
+    }
+
+    .search-input:focus { border-color: var(--accent); background: var(--bg-subtle-hover); }
+
+    /* Footer */
+    .footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      padding: 4px 10px;
+    }
+
+    .footer-item { display: inline-flex; align-items: center; gap: 6px; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(2, 6, 23, 0.65);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .modal-backdrop.is-open { display: flex; animation: fadeUp 0.18s ease; }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 396px;
+      background: var(--bg-card-solid);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-lg), inset 0 1px 0 var(--rim-top);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 15px;
+      text-align: center;
+    }
+
+    .modal-head { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .modal-title { font-size: 1rem; font-weight: 760; margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    .modal-url {
+      width: 100%;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 9px 12px;
+      word-break: break-all;
+      max-height: 78px;
+      overflow-y: auto;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      z-index: 60;
+      background: rgba(15, 23, 42, 0.88);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 620;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.42);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .toast.is-show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .empty-state { text-align: center; padding: 28px 14px; color: var(--text-muted); font-size: 0.88rem; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+    }
+
+    @media (prefers-reduced-transparency: reduce) {
+      .card, .topbar, .tabs-bar { backdrop-filter: none; -webkit-backdrop-filter: none; background: var(--bg-card-solid); }
+    }
+
+    @media (max-width: 1479px) {
+      .stats-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .apps-grid.is-4col { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      #configs-list.rows-stack { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 960px) {
+      .shell { padding: 20px 20px 48px; }
+      .topbar { border-radius: var(--radius-xl); }
+      .apps-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .links-layout { grid-template-columns: minmax(0, 1fr); }
+      .links-layout .qr-inline-card { flex-direction: row; text-align: start; }
+      #configs-list.rows-stack { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 680px) {
+      .shell { padding: 16px 14px 44px; gap: 14px; }
+      .topbar { padding: 12px 14px; border-radius: 22px; }
+      .card { padding: 18px 16px; border-radius: 22px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 20px; text-align: center; }
+      .hero-badges, .hero-metric-val { justify-content: center; }
+      .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .apps-grid, .apps-grid.is-4col { grid-template-columns: 1fr; }
+      .app-card.is-featured { flex-wrap: wrap; }
+      .app-card.is-featured .app-meta { flex: 1 1 0; }
+      .app-card.is-featured .app-actions { width: 100%; }
+      .app-card.is-featured .app-actions .btn-primary { flex: 1; padding-top: 9px; padding-bottom: 9px; }
+      .app-card.is-featured .app-actions .btn-icon { width: 38px; height: 38px; }
+      .link-row { flex-wrap: wrap; }
+      .link-main { flex: 1 1 0; }
+      .link-actions { width: 100%; justify-content: flex-end; }
+      .links-layout .qr-inline-card { flex-direction: column; text-align: center; }
+      .tabs-bar { gap: 4px; padding: 5px; border-radius: 20px; }
+      .tab-btn { flex: 1 1 0; min-width: 0; flex-direction: column; gap: 4px; padding: 8px 4px; font-size: 0.74rem; white-space: normal; text-align: center; line-height: 1.25; position: relative; border-radius: 15px; }
+      .tab-count { position: absolute; top: 5px; inset-inline-end: 6px; font-size: 0.64rem; padding: 0 6px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-mesh" aria-hidden="true"></div>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <main class="shell" id="app">
+    <noscript>
+      <div class="card">
+        <h2 style="margin-top:0">{{ if .subTitle }}{{ .subTitle }}{{ else }}Subscription{{ end }}</h2>
+        <p>ID: {{ .sId }} | Used: {{ .used }} / {{ .total }}</p>
+        <p>URL: <bdi dir="ltr">{{ .subUrl }}</bdi></p>
+        {{ if .announce }}<p>{{ .announce }}</p>{{ end }}
+        {{ range .links }}<div style="word-break:break-all;margin:6px 0;font-family:monospace;font-size:12px">{{ . }}</div>{{ end }}
+      </div>
+    </noscript>
+  </main>
+
+  <div class="modal-backdrop" id="qr-modal" role="dialog" aria-modal="true" aria-labelledby="qr-modal-title">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <h3 class="modal-title" id="qr-modal-title">QR Code</h3>
+        <button class="btn btn-icon btn-sm" type="button" id="qr-modal-close" aria-label="Close">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="qr-frame" id="qr-modal-svg"></div>
+      <div class="modal-url" dir="ltr" id="qr-modal-url"></div>
+      <button class="btn btn-primary" type="button" id="qr-modal-copy" style="width:100%"></button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    window.__SUB_DATA__ = {{ . }};
+  </script>
+  <script>
+    (function () {
+      "use strict";
+
+      /* =========================================================================
+         1. Compact ISO/IEC 18004 Pure-JS QR Encoder (Byte Mode, ECC Level M)
+         ========================================================================= */
+      var QR = (function () {
+        var ECC_PER_BLOCK = [-1, 10, 16, 26, 18, 24, 16, 18, 22, 22, 26, 30, 22, 22, 24, 24, 28, 28, 26, 26, 26, 26, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28];
+        var NUM_BLOCKS = [-1, 1, 1, 1, 2, 2, 4, 4, 4, 5, 5, 5, 8, 9, 9, 10, 10, 11, 13, 14, 16, 17, 17, 18, 20, 21, 23, 25, 26, 28, 29, 31, 33, 35, 37, 38, 40, 43, 45, 47, 49];
+
+        function rawDataModules(ver) {
+          var res = (16 * ver + 128) * ver + 64;
+          if (ver >= 2) {
+            var n = Math.floor(ver / 7) + 2;
+            res -= (25 * n - 10) * n - 55;
+            if (ver >= 7) res -= 36;
+          }
+          return res;
+        }
+
+        function dataCapBytes(ver) {
+          return Math.floor(rawDataModules(ver) / 8) - ECC_PER_BLOCK[ver] * NUM_BLOCKS[ver];
+        }
+
+        function alignCoords(ver) {
+          if (ver === 1) return [];
+          var n = Math.floor(ver / 7) + 2;
+          var step = ver === 32 ? 26 : Math.ceil((ver * 4 + 4) / (n * 2 - 2)) * 2;
+          var out = [6];
+          for (var pos = ver * 4 + 10; out.length < n; pos -= step) out.splice(1, 0, pos);
+          return out;
+        }
+
+        function gfMul(x, y) {
+          var z = 0;
+          for (var i = 7; i >= 0; i--) {
+            z = (z << 1) ^ ((z >>> 7) * 0x11d);
+            z ^= ((y >>> i) & 1) * x;
+          }
+          return z;
+        }
+
+        function rsDivisor(deg) {
+          var res = new Uint8Array(deg);
+          res[deg - 1] = 1;
+          var root = 1;
+          for (var i = 0; i < deg; i++) {
+            for (var j = 0; j < deg; j++) {
+              res[j] = gfMul(res[j], root);
+              if (j + 1 < deg) res[j] ^= res[j + 1];
+            }
+            root = gfMul(root, 0x02);
+          }
+          return res;
+        }
+
+        function rsRemainder(data, divisor) {
+          var res = new Uint8Array(divisor.length);
+          for (var i = 0; i < data.length; i++) {
+            var factor = data[i] ^ res[0];
+            for (var j = 0; j < res.length - 1; j++) res[j] = res[j + 1];
+            res[res.length - 1] = 0;
+            for (var k = 0; k < res.length; k++) res[k] ^= gfMul(divisor[k], factor);
+          }
+          return res;
+        }
+
+        function pushBits(arr, val, len) {
+          for (var i = len - 1; i >= 0; i--) arr.push((val >>> i) & 1);
+        }
+
+        function encodeData(bytes, ver) {
+          var capBytes = dataCapBytes(ver);
+          var capBits = capBytes * 8;
+          var bits = [];
+          pushBits(bits, 0x4, 4);
+          pushBits(bits, bytes.length, ver >= 10 ? 16 : 8);
+          for (var i = 0; i < bytes.length; i++) pushBits(bits, bytes[i], 8);
+          var term = Math.min(4, capBits - bits.length);
+          for (var t = 0; t < term; t++) bits.push(0);
+          while (bits.length % 8 !== 0) bits.push(0);
+          var padBytes = [0xec, 0x11];
+          for (var p = 0; bits.length < capBits; p ^= 1) pushBits(bits, padBytes[p], 8);
+
+          var raw = new Uint8Array(capBytes);
+          for (var b = 0; b < capBytes; b++) {
+            var v = 0;
+            for (var k = 0; k < 8; k++) v = (v << 1) | bits[b * 8 + k];
+            raw[b] = v;
+          }
+
+          var numBlocks = NUM_BLOCKS[ver];
+          var ecLen = ECC_PER_BLOCK[ver];
+          var rawCodewords = Math.floor(rawDataModules(ver) / 8);
+          var numShort = numBlocks - (rawCodewords % numBlocks);
+          var shortLen = Math.floor(rawCodewords / numBlocks);
+          var divisor = rsDivisor(ecLen);
+          var blocks = [];
+          var offset = 0;
+          for (var bi = 0; bi < numBlocks; bi++) {
+            var dLen = shortLen - ecLen + (bi < numShort ? 0 : 1);
+            var slice = raw.subarray(offset, offset + dLen);
+            offset += dLen;
+            var ecc = rsRemainder(slice, divisor);
+            var blk = new Uint8Array(shortLen + 1);
+            blk.set(slice, 0);
+            if (bi < numShort) {
+              blk[dLen] = 0;
+              blk.set(ecc, dLen + 1);
+            } else {
+              blk.set(ecc, dLen);
+            }
+            blocks.push(blk);
+          }
+
+          var result = [];
+          var blockTotal = shortLen + 1;
+          for (var i2 = 0; i2 < blockTotal; i2++) {
+            for (var bj = 0; bj < numBlocks; bj++) {
+              if (i2 !== shortLen - ecLen || bj >= numShort) {
+                result.push(blocks[bj][i2]);
+              }
+            }
+          }
+          return result;
+        }
+
+        function buildMatrix(ver, codewords) {
+          var size = ver * 4 + 17;
+          var mods = [];
+          var isFn = [];
+          for (var r = 0; r < size; r++) {
+            mods.push(new Uint8Array(size));
+            isFn.push(new Uint8Array(size));
+          }
+
+          function setFn(r, c, dark) {
+            mods[r][c] = dark ? 1 : 0;
+            isFn[r][c] = 1;
+          }
+
+          function drawFinder(row, col) {
+            for (var dy = -1; dy <= 7; dy++) {
+              for (var dx = -1; dx <= 7; dx++) {
+                var rr = row + dy, cc = col + dx;
+                if (rr < 0 || rr >= size || cc < 0 || cc >= size) continue;
+                var dist = Math.max(Math.abs(dy - 3), Math.abs(dx - 3));
+                setFn(rr, cc, dist !== 2 && dist !== 4);
+              }
+            }
+          }
+
+          function drawAlign(row, col) {
+            for (var dy = -2; dy <= 2; dy++) {
+              for (var dx = -2; dx <= 2; dx++) {
+                setFn(row + dy, col + dx, Math.max(Math.abs(dy), Math.abs(dx)) !== 1);
+              }
+            }
+          }
+
+          for (var i = 0; i < size; i++) {
+            setFn(6, i, i % 2 === 0);
+            setFn(i, 6, i % 2 === 0);
+          }
+
+          drawFinder(0, 0);
+          drawFinder(0, size - 7);
+          drawFinder(size - 7, 0);
+
+          var ap = alignCoords(ver);
+          for (var ai = 0; ai < ap.length; ai++) {
+            for (var aj = 0; aj < ap.length; aj++) {
+              if ((ai === 0 && aj === 0) || (ai === 0 && aj === ap.length - 1) || (ai === ap.length - 1 && aj === 0)) continue;
+              drawAlign(ap[ai], ap[aj]);
+            }
+          }
+
+          function writeFormat(mask) {
+            var data = mask;
+            var rem = data;
+            for (var i = 0; i < 10; i++) rem = (rem << 1) ^ ((rem >>> 9) * 0x537);
+            var bits = ((data << 10) | rem) ^ 0x5412;
+            for (var i2 = 0; i2 <= 5; i2++) setFn(i2, 8, (bits >>> i2) & 1);
+            setFn(7, 8, (bits >>> 6) & 1);
+            setFn(8, 8, (bits >>> 7) & 1);
+            setFn(8, 7, (bits >>> 8) & 1);
+            for (var i3 = 9; i3 < 15; i3++) setFn(8, 14 - i3, (bits >>> i3) & 1);
+            for (var i4 = 0; i4 < 8; i4++) setFn(8, size - 1 - i4, (bits >>> i4) & 1);
+            for (var i5 = 8; i5 < 15; i5++) setFn(size - 15 + i5, 8, (bits >>> i5) & 1);
+            setFn(size - 8, 8, 1);
+          }
+
+          writeFormat(0);
+
+          if (ver >= 7) {
+            var rem = ver;
+            for (var vi = 0; vi < 12; vi++) rem = (rem << 1) ^ ((rem >>> 11) * 0x1f25);
+            var vBits = (ver << 12) | rem;
+            for (var k = 0; k < 18; k++) {
+              var bit = (vBits >>> k) & 1;
+              var a = size - 11 + (k % 3);
+              var b = Math.floor(k / 3);
+              setFn(b, a, bit);
+              setFn(a, b, bit);
+            }
+          }
+
+          var bitIdx = 0;
+          var totalBits = codewords.length * 8;
+          for (var right = size - 1; right >= 1; right -= 2) {
+            if (right === 6) right = 5;
+            for (var vert = 0; vert < size; vert++) {
+              for (var j = 0; j < 2; j++) {
+                var x = right - j;
+                var upward = ((right + 1) & 2) === 0;
+                var y = upward ? size - 1 - vert : vert;
+                if (!isFn[y][x] && bitIdx < totalBits) {
+                  mods[y][x] = (codewords[bitIdx >>> 3] >>> (7 - (bitIdx & 7))) & 1;
+                  bitIdx++;
+                }
+              }
+            }
+          }
+
+          function applyMask(mask, drawFmt) {
+            for (var r = 0; r < size; r++) {
+              for (var c = 0; c < size; c++) {
+                if (isFn[r][c]) continue;
+                var inv = false;
+                if (mask === 0) inv = (r + c) % 2 === 0;
+                else if (mask === 1) inv = r % 2 === 0;
+                else if (mask === 2) inv = c % 3 === 0;
+                else if (mask === 3) inv = (r + c) % 3 === 0;
+                else if (mask === 4) inv = (Math.floor(r / 2) + Math.floor(c / 3)) % 2 === 0;
+                else if (mask === 5) inv = ((r * c) % 2 + (r * c) % 3) === 0;
+                else if (mask === 6) inv = (((r * c) % 2 + (r * c) % 3) % 2) === 0;
+                else inv = (((r + c) % 2 + (r * c) % 3) % 2) === 0;
+                if (inv) mods[r][c] ^= 1;
+              }
+            }
+            if (drawFmt) writeFormat(mask);
+          }
+
+          function addHist(len, hist) {
+            if (hist[0] === 0) len += size;
+            hist.pop();
+            hist.unshift(len);
+          }
+
+          function countPat(h) {
+            var n = h[1];
+            var core = n > 0 && h[2] === n && h[3] === n * 3 && h[4] === n && h[5] === n;
+            return (core && h[0] >= n * 4 && h[6] >= n ? 1 : 0) + (core && h[6] >= n * 4 && h[0] >= n ? 1 : 0);
+          }
+
+          function termCount(curColor, curLen, h) {
+            if (curColor) { addHist(curLen, h); curLen = 0; }
+            addHist(curLen + size, h);
+            return countPat(h);
+          }
+
+          function penalty() {
+            var pen = 0, darkCount = 0;
+            for (var r = 0; r < size; r++) {
+              var rc = 0, rl = 0, rh = [0, 0, 0, 0, 0, 0, 0];
+              for (var c = 0; c < size; c++) {
+                var v = mods[r][c];
+                darkCount += v;
+                if (v === rc) {
+                  rl++;
+                  if (rl === 5) pen += 3;
+                  else if (rl > 5) pen += 1;
+                } else {
+                  addHist(rl, rh);
+                  if (!rc) pen += countPat(rh) * 40;
+                  rc = v;
+                  rl = 1;
+                }
+                if (r + 1 < size && c + 1 < size && v === mods[r][c + 1] && v === mods[r + 1][c] && v === mods[r + 1][c + 1]) {
+                  pen += 3;
+                }
+              }
+              pen += termCount(rc, rl, rh) * 40;
+            }
+            for (var c2 = 0; c2 < size; c2++) {
+              var cc = 0, cl = 0, ch = [0, 0, 0, 0, 0, 0, 0];
+              for (var r2 = 0; r2 < size; r2++) {
+                var v2 = mods[r2][c2];
+                if (v2 === cc) {
+                  cl++;
+                  if (cl === 5) pen += 3;
+                  else if (cl > 5) pen += 1;
+                } else {
+                  addHist(cl, ch);
+                  if (!cc) pen += countPat(ch) * 40;
+                  cc = v2;
+                  cl = 1;
+                }
+              }
+              pen += termCount(cc, cl, ch) * 40;
+            }
+            var total = size * size;
+            var k = Math.ceil(Math.abs(darkCount * 20 - total * 10) / total) - 1;
+            return pen + k * 10;
+          }
+
+          var bestMask = 0, minPen = Infinity;
+          for (var m = 0; m < 8; m++) {
+            applyMask(m, true);
+            var p = penalty();
+            if (p < minPen) { minPen = p; bestMask = m; }
+            applyMask(m, false);
+          }
+          applyMask(bestMask, true);
+          return mods;
+        }
+
+        function encode(text) {
+          var bytes = typeof TextEncoder !== "undefined"
+            ? new TextEncoder().encode(text)
+            : unescape(encodeURIComponent(text)).split("").map(function (ch) { return ch.charCodeAt(0); });
+          var ver = 0;
+          for (var v = 1; v <= 40; v++) {
+            var bitNeed = 4 + (v >= 10 ? 16 : 8) + bytes.length * 8;
+            if (bitNeed <= dataCapBytes(v) * 8) { ver = v; break; }
+          }
+          if (!ver) return null;
+          var codewords = encodeData(bytes, ver);
+          return buildMatrix(ver, codewords);
+        }
+
+        function toSvg(text, px) {
+          var mods = encode(text);
+          if (!mods) return "";
+          var n = mods.length;
+          var quiet = 2;
+          var dim = n + quiet * 2;
+          var d = [];
+          for (var r = 0; r < n; r++) {
+            var c = 0;
+            while (c < n) {
+              if (!mods[r][c]) { c++; continue; }
+              var start = c;
+              while (c < n && mods[r][c]) c++;
+              d.push("M" + (start + quiet) + "," + (r + quiet) + "h" + (c - start) + "v1h-" + (c - start) + "z");
+            }
+          }
+          return '<svg xmlns="http://www.w3.org/2000/svg" width="' + px + '" height="' + px + '" viewBox="0 0 ' + dim + ' ' + dim + '" shape-rendering="crispEdges"><rect width="' + dim + '" height="' + dim + '" fill="#ffffff"/><path d="' + d.join("") + '" fill="#090d16"/></svg>';
+        }
+
+        return { encode: encode, toSvg: toSvg };
+      })();
+
+      /* =========================================================================
+         2. i18n Dictionary (Persian FA & English EN)
+         ========================================================================= */
+      var I18N = {
+        fa: {
+          defaultTitle: "اشتراک سرویس",
+          online: "متصل (آنلاین)",
+          offline: "آفلاین",
+          refresh: "به‌روزرسانی لحظه‌ای",
+          support: "پشتیبانی",
+          remained: "حجم باقیمانده",
+          used: "حجم مصرف‌شده",
+          ofTotal: "از {total} کل حجم",
+          unlimitedPlan: "ترافیک نامحدود",
+          daysLeft: "{n} روز مانده",
+          noExpiry: "بدون محدودیت زمانی",
+          statusActive: "فعال",
+          statusUnlimited: "نامحدود",
+          statusExpired: "منقضی شده",
+          statusDepleted: "اتمام حجم",
+          statusDisabled: "غیرفعال",
+          downloaded: "دانلود",
+          uploaded: "آپلود",
+          totalUsed: "مصرف کل",
+          expiryDate: "تاریخ انقضا",
+          lastOnline: "آخرین اتصال",
+          devices: "دستگاه‌های متصل",
+          autoUpdate: "به‌روزرسانی خودکار",
+          everyHours: "هر {h} ساعت",
+          never: "هرگز",
+          copySub: "کپی لینک اشتراک",
+          showQr: "کد QR",
+          copied: "با موفقیت کپی شد",
+          refreshed: "اطلاعات اشتراک به‌روزرسانی شد",
+          tabApps: "اتصال و برنامه‌ها",
+          tabLinks: "لینک‌های اشتراک",
+          tabConfigs: "کانفیگ‌ها",
+          importBtn: "افزودن خودکار",
+          copyBtn: "کپی",
+          downloadBtn: "دانلود",
+          qrBtn: "QR",
+          copyAll: "کپی همه کانفیگ‌ها",
+          searchConfigs: "جستجوی سرور یا پروتکل...",
+          noConfigsMatch: "هیچ کانفیگی با این عبارت پیدا نشد.",
+          scanTitle: "اسکن سریع اشتراک",
+          scanHint: "دوربین گوشی یا اپلیکیشن VPN را روی کد QR بگیرید تا اشتراک فوراً اضافه شود.",
+          subMainLabel: "لینک اشتراک اصلی (Subscription)",
+          subJsonLabel: "پروفایل Xray JSON",
+          subClashLabel: "پروفایل Clash / Mihomo",
+          appTipMobile: "اگر اپلیکیشن روی گوشی نصب باشد، با زدن «افزودن خودکار» اشتراک مستقیم وارد برنامه می‌شود.",
+          appTipDesktop: "در ویندوز برای Saila یا v2rayN کافیست لینک اشتراک را کپی کرده و در برنامه Ctrl+V بزنید، یا از Happ / Clash Verge استفاده کنید.",
+          justNow: "هم‌اکنون",
+          minsAgo: "{n} دقیقه پیش",
+          hoursAgo: "{n} ساعت پیش",
+          daysAgo: "{n} روز پیش",
+          deviceSlot: "{used} از {limit} دستگاه",
+          platAndroid: "اندروید",
+          platIos: "آیفون (iOS)",
+          platWindows: "ویندوز",
+          platMac: "مک (macOS)",
+          appDescAuto: "افزودن با یک کلیک",
+          appDescCopy: "کپی لینک و Paste در برنامه",
+          appDescSaila: "اپ اختصاصی ما — خودش سرور سالم را پیدا می‌کند و در صورت قطعی خودکار عوض می‌کند",
+          appDescSailaWin: "اپ اختصاصی ما — لینک را کپی کنید و در Saila کلید Ctrl+V را بزنید",
+          appBadgeOurs: "پیشنهاد ما",
+          idCopied: "شناسه اشتراک کپی شد",
+          close: "بستن",
+          panelUpdated: "وضعیت لحظه‌ای فعال"
+        },
+        en: {
+          defaultTitle: "Subscription",
+          online: "Online",
+          offline: "Offline",
+          refresh: "Refresh status",
+          support: "Support",
+          remained: "Remaining Traffic",
+          used: "Used Traffic",
+          ofTotal: "of {total} total quota",
+          unlimitedPlan: "Unlimited Traffic",
+          daysLeft: "{n} days left",
+          noExpiry: "No expiration",
+          statusActive: "Active",
+          statusUnlimited: "Unlimited",
+          statusExpired: "Expired",
+          statusDepleted: "Depleted",
+          statusDisabled: "Disabled",
+          downloaded: "Downloaded",
+          uploaded: "Uploaded",
+          totalUsed: "Total Used",
+          expiryDate: "Expires On",
+          lastOnline: "Last Online",
+          devices: "Device Slots",
+          autoUpdate: "Auto Refresh",
+          everyHours: "Every {h}h",
+          never: "Never",
+          copySub: "Copy Sub Link",
+          showQr: "QR Code",
+          copied: "Copied to clipboard",
+          refreshed: "Live status updated",
+          tabApps: "Apps & Setup",
+          tabLinks: "Subscription Links",
+          tabConfigs: "Configs",
+          importBtn: "Import",
+          copyBtn: "Copy",
+          downloadBtn: "Download",
+          qrBtn: "QR",
+          copyAll: "Copy All Configs",
+          searchConfigs: "Filter servers or protocols...",
+          noConfigsMatch: "No configurations match your filter.",
+          scanTitle: "Quick QR Scan",
+          scanHint: "Scan with your VPN app camera to import this subscription instantly.",
+          subMainLabel: "Main Subscription URL",
+          subJsonLabel: "Xray JSON Profile",
+          subClashLabel: "Clash / Mihomo Profile",
+          appTipMobile: "Tap Import to open your installed VPN app directly with this subscription.",
+          appTipDesktop: "On Windows, copy the subscription link and press Ctrl+V in Saila or v2rayN, or use Happ / Clash Verge.",
+          justNow: "Just now",
+          minsAgo: "{n}m ago",
+          hoursAgo: "{n}h ago",
+          daysAgo: "{n}d ago",
+          deviceSlot: "{used} / {limit} devices",
+          platAndroid: "Android",
+          platIos: "iOS",
+          platWindows: "Windows",
+          platMac: "macOS",
+          appDescAuto: "One-tap profile import",
+          appDescCopy: "Copy link & paste in app",
+          appDescSaila: "Our own app — finds a working server and switches automatically when one drops",
+          appDescSailaWin: "Our own app — copy the link and press Ctrl+V in Saila",
+          appBadgeOurs: "Recommended",
+          idCopied: "Subscription ID copied",
+          close: "Close",
+          panelUpdated: "Live telemetry active"
+        }
+      };
+
+      /* =========================================================================
+         3. State & Helpers
+         ========================================================================= */
+      var DATA = window.__SUB_DATA__ || {};
+      var STORAGE_LANG = "xui_custom_sub_lang";
+      var STORAGE_THEME = "xui_custom_sub_theme";
+
+      function detectInitialLang() {
+        try {
+          var saved = localStorage.getItem(STORAGE_LANG);
+          if (saved === "fa" || saved === "en") return saved;
+        } catch (e) {}
+        if (/jalali/i.test(String(DATA.datepicker || ""))) return "fa";
+        var navLang = (navigator.language || "").toLowerCase();
+        if (navLang.indexOf("fa") === 0) return "fa";
+        return "en";
+      }
+
+      function detectInitialTheme() {
+        try {
+          var saved = localStorage.getItem(STORAGE_THEME);
+          if (saved === "dark" || saved === "light") return saved;
+        } catch (e) {}
+        return "dark";
+      }
+
+      function detectPlatform() {
+        var ua = navigator.userAgent || "";
+        if (/android/i.test(ua)) return "android";
+        if (/iphone|ipad|ipod/i.test(ua)) return "ios";
+        if (/macintosh|mac os x/i.test(ua)) return navigator.maxTouchPoints > 1 ? "ios" : "macos";
+        if (/windows/i.test(ua)) return "windows";
+        return "android";
+      }
+
+      var state = {
+        data: DATA,
+        hwid: null,
+        lang: detectInitialLang(),
+        theme: detectInitialTheme(),
+        tab: "apps",
+        platform: detectPlatform(),
+        search: "",
+        refreshing: false
+      };
+
+      function tr(key, vars) {
+        var dict = I18N[state.lang] || I18N.en;
+        var s = dict[key] || I18N.en[key] || key;
+        if (vars) {
+          Object.keys(vars).forEach(function (k) {
+            s = s.split("{" + k + "}").join(String(vars[k]));
+          });
+        }
+        return s;
+      }
+
+      function esc(str) {
+        return String(str == null ? "" : str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function splitSize(label) {
+        var m = /^([\d.,]+)\s*(.*)$/.exec(String(label || "").trim());
+        return m ? [m[1], m[2]] : [String(label || "0"), ""];
+      }
+
+      function formatDate(ms) {
+        if (!ms || ms <= 0) return "-";
+        var d = new Date(ms);
+        if (!isFinite(d.getTime())) return "-";
+        var useJalali = state.lang === "fa" || /jalali/i.test(String(state.data.datepicker || ""));
+        try {
+          var locale = useJalali ? "fa-IR-u-ca-persian" : (state.lang === "fa" ? "fa-IR" : "en-US");
+          return new Intl.DateTimeFormat(locale, {
+            year: "numeric",
+            month: "2-digit",
+            day: "2-digit",
+            hour: "2-digit",
+            minute: "2-digit",
+            hour12: false
+          }).format(d);
+        } catch (e) {
+          return d.toISOString().slice(0, 16).replace("T", " ");
+        }
+      }
+
+      function formatRelative(ms) {
+        if (!ms || ms <= 0) return tr("never");
+        var diff = Math.max(0, Date.now() - ms);
+        var mins = Math.floor(diff / 60000);
+        if (mins < 1) return tr("justNow");
+        if (mins < 60) return tr("minsAgo", { n: mins });
+        var hrs = Math.floor(mins / 60);
+        if (hrs < 24) return tr("hoursAgo", { n: hrs });
+        var days = Math.floor(hrs / 24);
+        if (days <= 14) return tr("daysAgo", { n: days });
+        return formatDate(ms);
+      }
+
+      function safeBtoa(str) {
+        try {
+          var bytes = new TextEncoder().encode(str);
+          var bin = "";
+          for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+          return btoa(bin);
+        } catch (e) {
+          return btoa(unescape(encodeURIComponent(str)));
+        }
+      }
+
+      function safeAtobUtf8(b64) {
+        var normalized = b64.replace(/-/g, "+").replace(/_/g, "/");
+        normalized += "=".repeat((4 - (normalized.length % 4)) % 4);
+        var bin = atob(normalized);
+        var bytes = new Uint8Array(bin.length);
+        for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        return new TextDecoder().decode(bytes);
+      }
+
+      function parseLink(link, idx) {
+        var trimmed = String(link || "").trim();
+        var m = /^([a-z0-9]+):\/\//i.exec(trimmed);
+        var scheme = m ? m[1].toLowerCase() : "";
+        var protoMap = {
+          vless: "VLESS", vmess: "VMESS", trojan: "TROJAN", ss: "SS",
+          shadowsocks: "SS", hysteria2: "HY2", hy2: "HY2", hysteria: "HYSTERIA",
+          wireguard: "WG", wg: "WG", tg: "MTPROTO", vpn: "AMNEZIAWG", tuic: "TUIC"
+        };
+        var proto = protoMap[scheme] || (scheme ? scheme.toUpperCase() : "LINK");
+        var net = "", sec = "", remark = "", port = "";
+        if (scheme === "vmess") {
+          try {
+            var json = JSON.parse(safeAtobUtf8(trimmed.slice(8).split("#")[0]));
+            net = json.net || "";
+            sec = json.tls || "";
+            remark = typeof json.ps === "string" ? json.ps : "";
+            port = json.port != null ? String(json.port) : "";
+          } catch (e) {}
+        } else if (scheme === "vpn") {
+          try {
+            var cfg = safeAtobUtf8(trimmed.slice(6));
+            var rm = /^#\s?(.*)$/m.exec(cfg);
+            var pm = /^Endpoint\s*=\s*.+:(\d+)\s*$/m.exec(cfg);
+            remark = rm ? rm[1].trim() : "";
+            port = pm ? pm[1] : "";
+          } catch (e) {}
+        } else {
+          try {
+            var u = new URL(trimmed);
+            net = u.searchParams.get("type") || "";
+            sec = u.searchParams.get("security") || "";
+            port = u.port || u.searchParams.get("port") || "";
+            var h = u.hash.replace(/^#/, "");
+            try { remark = decodeURIComponent(h); } catch (e2) { remark = h; }
+          } catch (e) {}
+          if (scheme === "tg") sec = "FAKETLS";
+          if (scheme === "tuic") { net = "QUIC"; sec = "TLS"; }
+        }
+        if (sec.toLowerCase() === "none") sec = "";
+        var isPq = false;
+        try {
+          var q = trimmed.split("#")[0].split("?")[1] || "";
+          var sp = new URLSearchParams(q);
+          if (sp.get("pqv") || String(sp.get("encryption") || "").indexOf("mlkem768") === 0) isPq = true;
+        } catch (e) {}
+        return {
+          proto: proto,
+          net: net.toUpperCase(),
+          sec: sec.toUpperCase(),
+          remark: remark.trim() || ("Config #" + (idx + 1)),
+          port: port,
+          canQr: !isPq && trimmed.length <= 1800
+        };
+      }
+
+      function protoTagClass(proto) {
+        if (proto === "VLESS") return "tag-cyan";
+        if (proto === "VMESS") return "tag-blue";
+        if (proto === "TROJAN") return "tag-rose";
+        if (proto === "SS" || proto === "HY2" || proto === "HYSTERIA") return "tag-purple";
+        if (proto === "TUIC" || proto === "AMNEZIAWG") return "tag-amber";
+        return "tag-green";
+      }
+
+      function buildApps() {
+        var d = state.data;
+        var subUrl = d.subUrl || window.location.href.split("?")[0];
+        var clashUrl = d.subClashUrl || "";
+        var sId = d.sId || "";
+        var title = d.subTitle || sId || "Subscription";
+        var encSub = encodeURIComponent(subUrl);
+        var encName = encodeURIComponent(title);
+        var rocketSource = subUrl + (subUrl.indexOf("?") >= 0 ? "&" : "?") + "flag=shadowrocket";
+        var sailaPage = "https://corenetbase.com/Saila/";
+        var sailaWinZip = "https://github.com/Plus98ir/Saila/releases/latest/download/Saila-windows-64.zip";
+        // Saila shares v2rayNG's scheme; package= pins it, and the fallback opens the download page if not installed.
+        var sailaIntent = "intent://install-sub?url=" + encSub + "#Intent;scheme=v2rayng;package=ir.plus98.saila;S.browser_fallback_url=" + encodeURIComponent(sailaPage) + ";end";
+
+        var list = {
+          android: [
+            { id: "saila", name: "Saila", logo: "saila", featured: true, url: sailaIntent, dlUrl: sailaPage, descKey: "appDescSaila" },
+            { id: "v2rayng", name: "v2rayNG", color: "#0ea5e9", url: "v2rayng://install-config?url=" + encSub, descKey: "appDescAuto" },
+            { id: "v2box", name: "V2Box", color: "#10b981", url: "v2box://install-sub?url=" + encSub + "&name=" + encodeURIComponent(sId || title), descKey: "appDescAuto" },
+            { id: "happ", name: "Happ", color: "#6366f1", url: "happ://add/" + subUrl, descKey: "appDescAuto" },
+            { id: "singbox", name: "Sing-box", color: "#f59e0b", url: "sing-box://import-remote-profile?url=" + encSub + "#" + encName, descKey: "appDescAuto" },
+            { id: "v2raytun", name: "V2RayTun", color: "#06b6d4", url: "v2raytun://import/" + subUrl, descKey: "appDescAuto" },
+            { id: "incy", name: "Incy", color: "#ec4899", url: "incy://add/" + subUrl, descKey: "appDescAuto" }
+          ],
+          ios: [
+            { id: "streisand", name: "Streisand", color: "#6366f1", url: "streisand://import/" + encSub, descKey: "appDescAuto" },
+            { id: "v2box", name: "V2Box", color: "#10b981", url: "v2box://install-sub?url=" + encSub + "&name=" + encodeURIComponent(sId || title), descKey: "appDescAuto" },
+            { id: "shadowrocket", name: "Shadowrocket", color: "#3b82f6", url: "shadowrocket://add/sub://" + safeBtoa(rocketSource) + "?remark=" + encName, descKey: "appDescAuto" },
+            { id: "happ", name: "Happ", color: "#8b5cf6", url: "happ://add/" + subUrl, descKey: "appDescAuto" },
+            { id: "v2raytun", name: "V2RayTun", color: "#06b6d4", url: "v2raytun://import/" + subUrl, descKey: "appDescAuto" },
+            { id: "incy", name: "Incy", color: "#ec4899", url: "incy://add/" + subUrl, descKey: "appDescAuto" }
+          ],
+          windows: [
+            { id: "saila", name: "Saila", logo: "saila", featured: true, copyVal: subUrl, dlUrl: sailaWinZip, descKey: "appDescSailaWin" },
+            { id: "happ", name: "Happ Desktop", color: "#6366f1", url: "happ://add/" + subUrl, descKey: "appDescAuto" },
+            { id: "singbox", name: "Sing-box", color: "#f59e0b", url: "sing-box://import-remote-profile?url=" + encSub + "#" + encName, descKey: "appDescAuto" },
+            { id: "v2rayn", name: "v2rayN", color: "#0ea5e9", copyVal: subUrl, descKey: "appDescCopy" }
+          ],
+          macos: [
+            { id: "v2box", name: "V2Box", color: "#10b981", url: "v2box://install-sub?url=" + encSub + "&name=" + encodeURIComponent(sId || title), descKey: "appDescAuto" },
+            { id: "streisand", name: "Streisand", color: "#6366f1", url: "streisand://import/" + encSub, descKey: "appDescAuto" },
+            { id: "shadowrocket", name: "Shadowrocket", color: "#3b82f6", url: "shadowrocket://add/sub://" + safeBtoa(rocketSource) + "?remark=" + encName, descKey: "appDescAuto" },
+            { id: "happ", name: "Happ", color: "#8b5cf6", url: "happ://add/" + subUrl, descKey: "appDescAuto" }
+          ]
+        };
+
+        if (clashUrl) {
+          var encClash = encodeURIComponent(clashUrl);
+          var clashEntry = { id: "clash", name: "Clash / Mihomo", color: "#a855f7", url: "clash://install-config?url=" + encClash, descKey: "appDescAuto" };
+          list.android.push(clashEntry);
+          list.windows.splice(2, 0, clashEntry);
+          list.macos.push(clashEntry);
+        }
+        return list;
+      }
+
+      /* =========================================================================
+         4. Clipboard, Toast & Modal
+         ========================================================================= */
+      var toastTimer = null;
+      function showToast(msg) {
+        var el = document.getElementById("toast");
+        if (!el) return;
+        el.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>' + esc(msg) + '</span>';
+        el.classList.add("is-show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          el.classList.remove("is-show");
+        }, 2300);
+      }
+
+      function copyText(value, msg) {
+        if (!value) return;
+        var done = function () { showToast(msg || tr("copied")); };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(value).then(done).catch(function () { fallbackCopy(value, done); });
+        } else {
+          fallbackCopy(value, done);
+        }
+      }
+
+      function fallbackCopy(value, cb) {
+        var ta = document.createElement("textarea");
+        ta.value = value;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(ta);
+        cb();
+      }
+
+      var modalUrlValue = "";
+      function openQrModal(title, value) {
+        var modal = document.getElementById("qr-modal");
+        var svgBox = document.getElementById("qr-modal-svg");
+        var urlBox = document.getElementById("qr-modal-url");
+        var titleEl = document.getElementById("qr-modal-title");
+        var copyBtn = document.getElementById("qr-modal-copy");
+        modalUrlValue = value;
+        titleEl.textContent = title || "QR Code";
+        urlBox.textContent = value;
+        svgBox.innerHTML = QR.toSvg(value, 224) || '<div class="empty-state">QR too large</div>';
+        copyBtn.textContent = tr("copyBtn");
+        modal.classList.add("is-open");
+      }
+
+      function closeQrModal() {
+        var modal = document.getElementById("qr-modal");
+        if (modal) modal.classList.remove("is-open");
+      }
+
+      /* =========================================================================
+         5. Live API Sync (?format=info and /hwid-status)
+         ========================================================================= */
+      function resolveSubBasePath() {
+        var raw = state.data.subUrl;
+        if (raw) {
+          try {
+            var u = new URL(raw, window.location.href);
+            if (u.origin === window.location.origin) {
+              return u.pathname.replace(/\/$/, "");
+            }
+          } catch (e) {}
+        }
+        return window.location.pathname.replace(/\/$/, "");
+      }
+
+      function fetchLiveData(manual) {
+        if (state.refreshing) return;
+        if (manual) {
+          state.refreshing = true;
+          render();
+        }
+        var basePath = resolveSubBasePath();
+        var p1 = fetch(basePath + "?format=info", { cache: "no-store" })
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (info) {
+            if (!info || typeof info !== "object") return;
+            var prevLinks = state.data.links;
+            state.data = Object.assign({}, state.data, info, {
+              links: Array.isArray(info.links) ? info.links : prevLinks
+            });
+          })
+          .catch(function () {});
+
+        var p2 = fetch(basePath + "/hwid-status", { cache: "no-store" })
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (hw) {
+            if (hw && typeof hw === "object" && hw.active) state.hwid = hw;
+            else if (hw && hw.active === false) state.hwid = null;
+          })
+          .catch(function () {});
+
+        Promise.all([p1, p2]).then(function () {
+          var wasManual = state.refreshing;
+          state.refreshing = false;
+          render();
+          if (wasManual) showToast(tr("refreshed"));
+        });
+      }
+
+      /* =========================================================================
+         6. Icons & Rendering
+         ========================================================================= */
+      var ICONS = {
+        saila: '<svg viewBox="24 16 62 82" aria-hidden="true"><path fill="#16171A" d="M47,29 C39,41 35,54 37,69 L50,67 C46,55 45,42 47,29 Z"/><path fill="#E55B2D" d="M57,22 C70,35 77,52 75,67 L54,69 C57,55 57,39 57,22 Z"/><path fill="#16171A" d="M33,72 C48,69 63,69 79,70 C73,76 64,79 54,79 C45,79 39,77 33,72 Z"/><path fill="#16171A" d="M29,82 C39,78 47,86 57,82 C66,78 72,84 81,80 L81,83.5 C72,87.5 66,81.5 57,85.5 C47,89.5 39,81.5 29,85.5 Z"/><path fill="#16171A" d="M35,88.5 C43,85.5 49,91.5 57,88.5 C64,85.5 69,90 76,87.5 L76,90 C69,92.5 64,88 57,91 C49,94 43,88 35,91 Z"/></svg>',
+        copy: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
+        qr: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM18 18h3v3h-3zM14 21h1M21 14v1"/></svg>',
+        download: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>',
+        refresh: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>',
+        sun: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-15.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2m-15.07 7.07 1.41-1.41m11.32-11.32 1.41-1.41"/></svg>',
+        moon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>',
+        support: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>',
+        info: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>',
+        apps: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>',
+        link: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>',
+        server: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>',
+        search: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>',
+        arrow: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg>'
+      };
+
+      function resolveStatus() {
+        var d = state.data;
+        var now = Date.now();
+        var totalByte = Number(d.totalByte || 0);
+        var usedByte = Number(d.downloadByte || 0) + Number(d.uploadByte || 0);
+        var expireMs = Number(d.expire || 0) * 1000;
+        var daysLeft = expireMs > 0 ? Math.max(0, Math.ceil((expireMs - now) / 86400000)) : null;
+
+        var status = "active";
+        if (!d.enabled) status = "disabled";
+        else if (expireMs > 0 && now >= expireMs) status = "expired";
+        else if (totalByte > 0 && usedByte >= totalByte) status = "depleted";
+        else if (totalByte <= 0 && expireMs === 0) status = "unlimited";
+
+        var pct = totalByte > 0 ? Math.min(100, Math.max(0, (usedByte / totalByte) * 100)) : 0;
+        return {
+          status: status,
+          healthy: status === "active" || status === "unlimited",
+          hasQuota: totalByte > 0,
+          pct: pct,
+          daysLeft: daysLeft,
+          expireMs: expireMs,
+          lastOnlineMs: Number(d.lastOnline || 0)
+        };
+      }
+
+      function render() {
+        document.documentElement.lang = state.lang;
+        document.documentElement.dir = state.lang === "fa" ? "rtl" : "ltr";
+        document.documentElement.setAttribute("data-theme", state.theme);
+
+        var d = state.data;
+        var title = d.subTitle || tr("defaultTitle");
+        document.title = title;
+
+        var emails = Array.isArray(d.emails)
+          ? d.emails.filter(Boolean).filter(function (v, i, a) { return a.indexOf(v) === i; })
+          : [];
+        var links = Array.isArray(d.links) ? d.links : [];
+        var subUrl = d.subUrl || window.location.href.split("?")[0];
+        var sId = d.sId || "";
+        var st = resolveStatus();
+
+        var statusMeta = {
+          active: { cls: "badge-ok", label: tr("statusActive") },
+          unlimited: { cls: "badge-purple", label: tr("statusUnlimited") },
+          expired: { cls: "badge-danger", label: tr("statusExpired") },
+          depleted: { cls: "badge-danger", label: tr("statusDepleted") },
+          disabled: { cls: "badge-danger", label: tr("statusDisabled") }
+        }[st.status];
+
+        var ringColor = !st.healthy || st.pct >= 90 ? "var(--danger)" : st.pct >= 75 ? "var(--warn)" : "url(#ringGrad)";
+        var radius = 73;
+        var circ = 2 * Math.PI * radius;
+        var fillPct = st.hasQuota ? st.pct : 100;
+        var offset = circ * (1 - fillPct / 100);
+
+        var mainDisplay = splitSize(st.hasQuota ? (d.remained || "0 B") : (d.used || "0 B"));
+        var brandInitial = (Array.from ? Array.from(title)[0] : title.charAt(0) || "S").toUpperCase();
+
+        var html = "";
+
+        /* ---- Top Bar ---- */
+        html += '<header class="topbar">';
+        html += '  <div class="brand">';
+        html += '    <div class="brand-logo" aria-hidden="true">' + esc(brandInitial) + '</div>';
+        html += '    <div class="brand-meta">';
+        html += '      <div class="brand-title-row">';
+        html += '        <h1 class="brand-title" dir="auto">' + esc(title) + '</h1>';
+        html += '        <span class="live-pill ' + (d.isOnline ? "is-online" : "") + '"><span class="live-dot"></span>' + esc(d.isOnline ? tr("online") : tr("offline")) + '</span>';
+        html += '      </div>';
+        html += '      <div class="brand-sub">';
+        if (emails.length) {
+          html += '        <bdi dir="ltr">' + esc(emails.join(", ")) + '</bdi>';
+        }
+        if (sId) {
+          html += '        <button type="button" class="sid-pill" id="btn-copy-sid" title="' + esc(sId) + '">' + ICONS.copy.replace('width="16" height="16"', 'width="12" height="12"') + '<bdi dir="ltr">' + esc(sId) + '</bdi></button>';
+        }
+        html += '      </div>';
+        html += '    </div>';
+        html += '  </div>';
+        html += '  <div class="topbar-actions">';
+        if (d.subSupportUrl) {
+          html += '    <a class="btn btn-sm" href="' + esc(d.subSupportUrl) + '" target="_blank" rel="noopener noreferrer">' + ICONS.support + '<span>' + esc(tr("support")) + '</span></a>';
+        }
+        html += '    <button type="button" class="btn btn-icon ' + (state.refreshing ? "is-spinning" : "") + '" id="btn-refresh" title="' + esc(tr("refresh")) + '" aria-label="' + esc(tr("refresh")) + '">' + ICONS.refresh + '</button>';
+        html += '    <button type="button" class="btn btn-icon" id="btn-theme" title="Theme" aria-label="Theme">' + (state.theme === "dark" ? ICONS.sun : ICONS.moon) + '</button>';
+        html += '    <button type="button" class="btn btn-sm" id="btn-lang">' + (state.lang === "fa" ? "EN" : "فارسی") + '</button>';
+        html += '  </div>';
+        html += '</header>';
+
+        /* ---- Announce ---- */
+        if (d.announce) {
+          html += '<section class="announce" aria-label="Announcement">';
+          html += '  <span class="announce-icon">' + ICONS.info + '</span>';
+          html += '  <p class="announce-text" dir="auto">' + esc(d.announce) + '</p>';
+          html += '</section>';
+        }
+
+        /* ---- Hero Telemetry Card ---- */
+        html += '<section class="card">';
+        html += '  <div class="hero-grid">';
+        html += '    <div class="ring-wrap">';
+        html += '      <svg class="ring-svg" viewBox="0 0 176 176" aria-hidden="true">';
+        html += '        <defs><linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="var(--accent)"/><stop offset="100%" stop-color="var(--accent-2)"/></linearGradient></defs>';
+        html += '        <circle class="ring-track" cx="88" cy="88" r="' + radius + '"/>';
+        html += '        <circle class="ring-fill" cx="88" cy="88" r="' + radius + '" stroke="' + ringColor + '" stroke-dasharray="' + circ.toFixed(2) + '" stroke-dashoffset="' + offset.toFixed(2) + '"/>';
+        html += '      </svg>';
+        html += '      <div class="ring-center">';
+        html += '        <div class="ring-pct">' + (st.hasQuota ? (st.pct.toFixed(1) + "%") : "∞") + '</div>';
+        html += '        <div class="ring-lbl">' + esc(st.hasQuota ? tr("used") : tr("statusUnlimited")) + '</div>';
+        html += '      </div>';
+        html += '    </div>';
+        html += '    <div class="hero-info">';
+        html += '      <div class="hero-badges">';
+        html += '        <span class="badge ' + statusMeta.cls + '">' + esc(statusMeta.label) + '</span>';
+        html += '        <span class="badge badge-neutral">' + esc(st.daysLeft !== null ? tr("daysLeft", { n: st.daysLeft }) : tr("noExpiry")) + '</span>';
+        if (state.hwid && state.hwid.active) {
+          var hwCls = state.hwid.full ? "badge-warn" : "badge-neutral";
+          html += '        <span class="badge ' + hwCls + '">' + esc(tr("devices")) + ': ' + esc(tr("deviceSlot", { used: state.hwid.registered, limit: state.hwid.limit })) + '</span>';
+        }
+        html += '      </div>';
+        html += '      <div class="hero-metric">';
+        html += '        <div class="hero-metric-kicker">' + esc(st.hasQuota ? tr("remained") : tr("used")) + '</div>';
+        html += '        <div class="hero-metric-val"><bdi dir="ltr"><span class="hero-num">' + esc(mainDisplay[0]) + '</span>' + (mainDisplay[1] ? ' <span class="hero-unit">' + esc(mainDisplay[1]) + '</span>' : '') + '</bdi></div>';
+        html += '        <div class="hero-sub">' + esc(st.hasQuota ? tr("ofTotal", { total: d.total || "0" }) : tr("unlimitedPlan")) + '</div>';
+        html += '      </div>';
+        html += '      <div class="stats-grid">';
+        html += '        <div class="stat-box"><span class="stat-k">' + esc(tr("downloaded")) + '</span><span class="stat-v"><bdi dir="ltr">' + esc(d.download || "0 B") + '</bdi></span></div>';
+        html += '        <div class="stat-box"><span class="stat-k">' + esc(tr("uploaded")) + '</span><span class="stat-v"><bdi dir="ltr">' + esc(d.upload || "0 B") + '</bdi></span></div>';
+        html += '        <div class="stat-box"><span class="stat-k">' + esc(tr("totalUsed")) + '</span><span class="stat-v"><bdi dir="ltr">' + esc(d.used || "0 B") + '</bdi></span></div>';
+        html += '        <div class="stat-box"><span class="stat-k">' + esc(tr("expiryDate")) + '</span><span class="stat-v">' + esc(st.expireMs > 0 ? formatDate(st.expireMs) : tr("noExpiry")) + '</span></div>';
+        html += '        <div class="stat-box"><span class="stat-k">' + esc(tr("lastOnline")) + '</span><span class="stat-v" title="' + esc(formatDate(st.lastOnlineMs)) + '">' + esc(formatRelative(st.lastOnlineMs)) + '</span></div>';
+        if (state.hwid && state.hwid.active) {
+          html += '        <div class="stat-box"><span class="stat-k">' + esc(tr("devices")) + '</span><span class="stat-v"><bdi dir="ltr">' + esc(state.hwid.registered + " / " + state.hwid.limit) + '</bdi></span></div>';
+        } else {
+          var upd = Number(d.subUpdates || 0);
+          html += '        <div class="stat-box"><span class="stat-k">' + esc(tr("autoUpdate")) + '</span><span class="stat-v">' + esc(upd > 0 ? tr("everyHours", { h: upd }) : "-") + '</span></div>';
+        }
+        html += '      </div>';
+        html += '    </div>';
+        html += '  </div>';
+
+        /* Quick Action Bar inside Hero */
+        html += '  <div class="quick-dock">';
+        html += '    <div class="quick-url-wrap"><span class="quick-url-text" dir="ltr" title="' + esc(subUrl) + '">' + esc(subUrl) + '</span></div>';
+        html += '    <div class="quick-btns">';
+        html += '      <button type="button" class="btn btn-primary" id="btn-copy-main">' + ICONS.copy + '<span>' + esc(tr("copySub")) + '</span></button>';
+        html += '      <button type="button" class="btn" id="btn-qr-main">' + ICONS.qr + '<span>' + esc(tr("showQr")) + '</span></button>';
+        html += '    </div>';
+        html += '  </div>';
+        html += '</section>';
+
+        /* ---- Tabs Navigation ---- */
+        html += '<nav class="tabs-bar" role="tablist">';
+        html += '  <button type="button" class="tab-btn ' + (state.tab === "apps" ? "is-active" : "") + '" data-tab="apps" role="tab">' + ICONS.apps + '<span>' + esc(tr("tabApps")) + '</span></button>';
+        html += '  <button type="button" class="tab-btn ' + (state.tab === "links" ? "is-active" : "") + '" data-tab="links" role="tab">' + ICONS.link + '<span>' + esc(tr("tabLinks")) + '</span></button>';
+        if (links.length > 0) {
+          html += '  <button type="button" class="tab-btn ' + (state.tab === "configs" ? "is-active" : "") + '" data-tab="configs" role="tab">' + ICONS.server + '<span>' + esc(tr("tabConfigs")) + '</span><span class="tab-count">' + links.length + '</span></button>';
+        }
+        html += '</nav>';
+
+        /* ---- Tab Panels ---- */
+        html += '<section class="card">';
+
+        // 1) Apps Tab
+        var appsByPlat = buildApps();
+        var platList = [
+          { id: "android", label: tr("platAndroid") },
+          { id: "ios", label: tr("platIos") },
+          { id: "windows", label: tr("platWindows") },
+          { id: "macos", label: tr("platMac") }
+        ];
+        var currentApps = appsByPlat[state.platform] || appsByPlat.android;
+        html += '<div class="tab-panel ' + (state.tab === "apps" ? "is-active" : "") + '" data-panel="apps">';
+        html += '  <div class="platform-pills">';
+        platList.forEach(function (pl) {
+          html += '    <button type="button" class="plat-btn ' + (state.platform === pl.id ? "is-active" : "") + '" data-plat="' + pl.id + '">' + esc(pl.label) + '</button>';
+        });
+        html += '  </div>';
+        var gridApps = currentApps.filter(function (app) { return !app.featured; });
+        html += '  <div class="apps-grid' + (gridApps.length === 4 ? ' is-4col' : '') + '">';
+        currentApps.forEach(function (app) {
+          html += '    <div class="app-card' + (app.featured ? ' is-featured' : '') + '">';
+          if (app.logo) {
+            html += '      <span class="app-ico">' + ICONS[app.logo] + '</span>';
+          } else {
+            html += '      <span class="app-ico" style="background:' + app.color + '">' + esc(app.name.charAt(0).toUpperCase()) + '</span>';
+          }
+          var badge = app.featured ? ' <span class="app-badge">' + esc(tr("appBadgeOurs")) + '</span>' : '';
+          html += '      <div class="app-meta"><div class="app-name">' + esc(app.name) + badge + '</div><div class="app-desc">' + esc(tr(app.descKey)) + '</div></div>';
+          html += '      <div class="app-actions">';
+          if (app.copyVal) {
+            html += '      <button type="button" class="btn btn-sm btn-primary" data-copy="' + esc(app.copyVal) + '">' + ICONS.copy + '<span>' + esc(tr("copyBtn")) + '</span></button>';
+          } else {
+            html += '      <a class="btn btn-sm btn-primary" href="' + esc(app.url) + '"><span>' + esc(tr("importBtn")) + '</span>' + ICONS.arrow + '</a>';
+          }
+          if (app.dlUrl) {
+            html += '      <a class="btn btn-icon btn-sm" href="' + esc(app.dlUrl) + '" target="_blank" rel="noopener noreferrer" title="' + esc(tr("downloadBtn")) + '" aria-label="' + esc(tr("downloadBtn")) + '">' + ICONS.download + '</a>';
+          }
+          html += '      </div>';
+          html += '    </div>';
+        });
+        html += '  </div>';
+        html += '  <div class="app-tip">' + ICONS.info + '<span>' + esc(state.platform === "windows" ? tr("appTipDesktop") : tr("appTipMobile")) + '</span></div>';
+        html += '</div>';
+
+        // 2) Links Tab
+        var subRows = [
+          { tag: "SUB", cls: "tag-green", title: tr("subMainLabel"), url: subUrl, dl: false }
+        ];
+        if (d.subJsonUrl) subRows.push({ tag: "JSON", cls: "tag-purple", title: tr("subJsonLabel"), url: d.subJsonUrl, dl: true });
+        if (d.subClashUrl) subRows.push({ tag: "CLASH", cls: "tag-amber", title: tr("subClashLabel"), url: d.subClashUrl, dl: true });
+
+        html += '<div class="tab-panel ' + (state.tab === "links" ? "is-active" : "") + '" data-panel="links">';
+        html += '  <div class="links-layout">';
+        html += '    <div class="rows-stack">';
+        subRows.forEach(function (r) {
+          var rawUrl = r.url + (r.url.indexOf("?") >= 0 ? "&" : "?") + "view=raw";
+          html += '      <div class="link-row">';
+          html += '        <span class="tag ' + r.cls + '">' + esc(r.tag) + '</span>';
+          html += '        <div class="link-main"><a class="link-title" href="' + esc(r.url) + '" target="_blank" rel="noopener noreferrer">' + esc(r.title) + '</a><span class="link-sub" dir="ltr" title="' + esc(r.url) + '">' + esc(r.url) + '</span></div>';
+          html += '        <div class="link-actions">';
+          if (r.dl) {
+            html += '          <a class="btn btn-icon btn-sm" href="' + esc(rawUrl) + '" target="_blank" rel="noopener noreferrer" title="' + esc(tr("downloadBtn")) + '" aria-label="' + esc(tr("downloadBtn")) + '">' + ICONS.download + '</a>';
+          }
+          html += '          <button type="button" class="btn btn-icon btn-sm" data-copy="' + esc(r.url) + '" title="' + esc(tr("copyBtn")) + '" aria-label="' + esc(tr("copyBtn")) + '">' + ICONS.copy + '</button>';
+          html += '          <button type="button" class="btn btn-icon btn-sm" data-qr="' + esc(r.url) + '" data-qr-title="' + esc(r.title) + '" title="' + esc(tr("qrBtn")) + '" aria-label="' + esc(tr("qrBtn")) + '">' + ICONS.qr + '</button>';
+          html += '        </div>';
+          html += '      </div>';
+        });
+        html += '    </div>';
+        html += '    <div class="qr-inline-card">';
+        html += '      <div class="qr-frame">' + (QR.toSvg(subUrl, 132) || "") + '</div>';
+        html += '      <div>';
+        html += '        <div style="font-weight:750;font-size:0.95rem;margin-bottom:4px">' + esc(tr("scanTitle")) + '</div>';
+        html += '        <div style="font-size:0.82rem;color:var(--text-secondary)">' + esc(tr("scanHint")) + '</div>';
+        html += '      </div>';
+        html += '    </div>';
+        html += '  </div>';
+        html += '</div>';
+
+        // 3) Configs Tab
+        if (links.length > 0) {
+          var q = state.search.trim().toLowerCase();
+          var parsed = links.map(function (lnk, idx) {
+            var p = parseLink(lnk, idx);
+            p.raw = lnk;
+            return p;
+          }).filter(function (item) {
+            if (!q) return true;
+            return (item.remark + " " + item.proto + " " + item.net + " " + item.sec + " " + item.port).toLowerCase().indexOf(q) >= 0;
+          });
+
+          html += '<div class="tab-panel ' + (state.tab === "configs" ? "is-active" : "") + '" data-panel="configs">';
+          html += '  <div class="configs-toolbar">';
+          if (links.length > 4) {
+            html += '    <div class="search-box">' + ICONS.search + '<input type="search" class="search-input" id="cfg-search" value="' + esc(state.search) + '" placeholder="' + esc(tr("searchConfigs")) + '"/></div>';
+          }
+          html += '    <button type="button" class="btn btn-sm" id="btn-copy-all">' + ICONS.copy + '<span>' + esc(tr("copyAll")) + '</span></button>';
+          html += '  </div>';
+          if (parsed.length === 0) {
+            html += '  <div class="empty-state">' + esc(tr("noConfigsMatch")) + '</div>';
+          } else {
+            html += '  <div class="rows-stack" id="configs-list">';
+            parsed.forEach(function (item) {
+              html += renderConfigRow(item);
+            });
+            html += '  </div>';
+          }
+          html += '</div>';
+        }
+
+        html += '</section>';
+
+        /* ---- Footer ---- */
+        html += '<footer class="footer">';
+        html += '  <span class="footer-item"><span class="live-dot" style="background:var(--accent)"></span>' + esc(tr("panelUpdated")) + '</span>';
+        if (Number(d.subUpdates || 0) > 0) {
+          html += '  <span class="footer-item">' + esc(tr("autoUpdate")) + ': ' + esc(tr("everyHours", { h: Number(d.subUpdates) })) + '</span>';
+        }
+        html += '</footer>';
+
+        var app = document.getElementById("app");
+        var activeElId = document.activeElement ? document.activeElement.id : "";
+        var selStart = activeElId === "cfg-search" ? document.activeElement.selectionStart : null;
+        app.innerHTML = html;
+        if (activeElId === "cfg-search") {
+          var searchEl = document.getElementById("cfg-search");
+          if (searchEl) {
+            searchEl.focus();
+            if (selStart != null && searchEl.setSelectionRange) searchEl.setSelectionRange(selStart, selStart);
+          }
+        }
+        bindEvents();
+      }
+
+      function renderConfigRow(item) {
+        var row = '<div class="link-row">';
+        row += '  <div class="tag-group">';
+        row += '    <span class="tag ' + protoTagClass(item.proto) + '">' + esc(item.proto) + '</span>';
+        if (item.net) row += '    <span class="tag tag-amber">' + esc(item.net) + '</span>';
+        if (item.sec) row += '    <span class="tag tag-green">' + esc(item.sec) + '</span>';
+        row += '  </div>';
+        row += '  <div class="link-main">';
+        row += '    <span class="link-title" dir="auto" title="' + esc(item.remark) + '">' + esc(item.remark) + '</span>';
+        if (item.port) row += '    <span class="link-sub" dir="ltr">Port: ' + esc(item.port) + '</span>';
+        row += '  </div>';
+        row += '  <div class="link-actions">';
+        row += '    <button type="button" class="btn btn-icon btn-sm" data-copy="' + esc(item.raw) + '" title="' + esc(tr("copyBtn")) + '" aria-label="' + esc(tr("copyBtn")) + '">' + ICONS.copy + '</button>';
+        if (item.canQr) {
+          row += '    <button type="button" class="btn btn-icon btn-sm" data-qr="' + esc(item.raw) + '" data-qr-title="' + esc(item.remark) + '" title="' + esc(tr("qrBtn")) + '" aria-label="' + esc(tr("qrBtn")) + '">' + ICONS.qr + '</button>';
+        }
+        row += '  </div>';
+        row += '</div>';
+        return row;
+      }
+
+      function bindEvents() {
+        var subUrl = state.data.subUrl || window.location.href.split("?")[0];
+        var links = Array.isArray(state.data.links) ? state.data.links : [];
+
+        var elCopyMain = document.getElementById("btn-copy-main");
+        if (elCopyMain) elCopyMain.onclick = function () { copyText(subUrl); };
+
+        var elQrMain = document.getElementById("btn-qr-main");
+        if (elQrMain) elQrMain.onclick = function () { openQrModal(state.data.subTitle || tr("subMainLabel"), subUrl); };
+
+        var elCopySid = document.getElementById("btn-copy-sid");
+        if (elCopySid) elCopySid.onclick = function () { copyText(state.data.sId, tr("idCopied")); };
+
+        var elRefresh = document.getElementById("btn-refresh");
+        if (elRefresh) elRefresh.onclick = function () { fetchLiveData(true); };
+
+        var elTheme = document.getElementById("btn-theme");
+        if (elTheme) {
+          elTheme.onclick = function () {
+            state.theme = state.theme === "dark" ? "light" : "dark";
+            try { localStorage.setItem(STORAGE_THEME, state.theme); } catch (e) {}
+            render();
+          };
+        }
+
+        var elLang = document.getElementById("btn-lang");
+        if (elLang) {
+          elLang.onclick = function () {
+            state.lang = state.lang === "fa" ? "en" : "fa";
+            try { localStorage.setItem(STORAGE_LANG, state.lang); } catch (e) {}
+            render();
+          };
+        }
+
+        document.querySelectorAll("[data-tab]").forEach(function (btn) {
+          btn.onclick = function () {
+            state.tab = btn.getAttribute("data-tab");
+            render();
+          };
+        });
+
+        document.querySelectorAll("[data-plat]").forEach(function (btn) {
+          btn.onclick = function () {
+            state.platform = btn.getAttribute("data-plat");
+            render();
+          };
+        });
+
+        document.querySelectorAll("[data-copy]").forEach(function (btn) {
+          btn.onclick = function () {
+            copyText(btn.getAttribute("data-copy"));
+          };
+        });
+
+        document.querySelectorAll("[data-qr]").forEach(function (btn) {
+          btn.onclick = function () {
+            openQrModal(btn.getAttribute("data-qr-title"), btn.getAttribute("data-qr"));
+          };
+        });
+
+        var elCopyAll = document.getElementById("btn-copy-all");
+        if (elCopyAll) {
+          elCopyAll.onclick = function () { copyText(links.join("\n")); };
+        }
+
+        var elSearch = document.getElementById("cfg-search");
+        if (elSearch) {
+          elSearch.oninput = function () {
+            state.search = elSearch.value;
+            var listEl = document.getElementById("configs-list");
+            if (listEl) {
+              var q = state.search.trim().toLowerCase();
+              var filtered = links.map(function (lnk, idx) {
+                var p = parseLink(lnk, idx);
+                p.raw = lnk;
+                return p;
+              }).filter(function (item) {
+                if (!q) return true;
+                return (item.remark + " " + item.proto + " " + item.net + " " + item.sec + " " + item.port).toLowerCase().indexOf(q) >= 0;
+              });
+              listEl.innerHTML = filtered.length
+                ? filtered.map(renderConfigRow).join("")
+                : '<div class="empty-state">' + esc(tr("noConfigsMatch")) + '</div>';
+              listEl.querySelectorAll("[data-copy]").forEach(function (b) {
+                b.onclick = function () { copyText(b.getAttribute("data-copy")); };
+              });
+              listEl.querySelectorAll("[data-qr]").forEach(function (b) {
+                b.onclick = function () { openQrModal(b.getAttribute("data-qr-title"), b.getAttribute("data-qr")); };
+              });
+            }
+          };
+        }
+      }
+
+      // Modal static listeners
+      var modalBackdrop = document.getElementById("qr-modal");
+      var modalClose = document.getElementById("qr-modal-close");
+      var modalCopy = document.getElementById("qr-modal-copy");
+      if (modalClose) modalClose.onclick = closeQrModal;
+      if (modalBackdrop) {
+        modalBackdrop.onclick = function (e) {
+          if (e.target === modalBackdrop) closeQrModal();
+        };
+      }
+      if (modalCopy) modalCopy.onclick = function () { copyText(modalUrlValue); };
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") closeQrModal();
+      });
+
+      // Initial render + live status sync
+      render();
+      fetchLiveData(false);
+      setInterval(function () {
+        if (document.visibilityState === "visible") fetchLiveData(false);
+      }, 15000);
+    })();
+  </script>
+</body>
+</html>

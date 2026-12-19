@@ -63,6 +63,59 @@
   #demo { scroll-margin-top: 16px; }
   .shot { width: 100%; height: auto; border-radius: 14px; box-shadow: 0 30px 80px rgba(0,0,0,.55), 0 0 0 1px var(--line); display: block; }
   h2 { font-size: clamp(22px, 2vw, 30px); margin: 40px 0 18px; }
+  .themes-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+  .theme-card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 16px; overflow: hidden;
+    cursor: pointer; text-align: start; color: inherit; font: inherit; padding: 0;
+    display: flex; flex-direction: column;
+    transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+  }
+  .theme-card:hover { transform: translateY(-3px); border-color: rgba(34,211,238,.5); box-shadow: 0 22px 50px -16px rgba(0,0,0,.65); }
+  .theme-card:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+  .theme-thumb { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; display: block; border-bottom: 1px solid var(--line); background: #04070f; }
+  .theme-body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+  .theme-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .theme-name { font-size: 18px; font-weight: 800; color: var(--text); }
+  .theme-tag { font-size: 12px; font-weight: 600; padding: 2px 9px; border-radius: 999px; background: rgba(34,211,238,.14); color: var(--cyan); }
+  .theme-tag.is-liquid { background: rgba(56,189,248,.16); color: #38bdf8; }
+  .theme-tag.is-aurora { background: rgba(168,85,247,.18); color: #c084fc; }
+  .theme-desc { color: var(--muted); font-size: 14px; line-height: 1.55; }
+  .theme-cta { margin-top: 8px; font-size: 13px; font-weight: 600; color: var(--cyan); display: inline-flex; align-items: center; gap: 6px; }
+  .demo-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 40px 0 18px; }
+  .demo-bar h2 { margin: 0; }
+  .demo-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+  .demo-pill {
+    background: rgba(255,255,255,.05); border: 1px solid var(--line); color: var(--muted);
+    padding: 6px 14px; border-radius: 999px; cursor: pointer; font: inherit; font-size: 13px; font-weight: 600;
+    transition: all .15s ease;
+  }
+  .demo-pill:hover { color: var(--text); border-color: rgba(255,255,255,.28); }
+  .demo-pill.on { background: var(--grad); border-color: transparent; color: #fff; }
+  .modal-bg {
+    position: fixed; inset: 0; z-index: 99999; background: rgba(2,6,23,.78);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    display: none; align-items: center; justify-content: center; padding: 18px;
+  }
+  .modal-bg.open { display: flex; }
+  .modal-box {
+    width: 100%; max-width: 820px; max-height: 92vh; overflow-y: auto;
+    background: #0d1424; border: 1px solid rgba(148,163,184,.25); border-radius: 20px;
+    box-shadow: 0 32px 90px rgba(0,0,0,.72); padding: 22px 24px;
+    display: flex; flex-direction: column; gap: 16px;
+  }
+  .modal-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .modal-top h3 { font-size: 20px; font-weight: 800; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .modal-close {
+    width: 36px; height: 36px; border-radius: 999px; border: 1px solid var(--line);
+    background: rgba(255,255,255,.06); color: var(--text); font-size: 20px; line-height: 1;
+    cursor: pointer; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .modal-close:hover { background: rgba(255,255,255,.14); }
+  .modal-img { width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); display: block; background: #04070f; }
+  .modal-desc { color: var(--muted); font-size: 15px; }
+  .modal-label { font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: -8px; }
+  .modal-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  .modal-actions .btn { padding: 10px 18px; font-size: 14px; }
   .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
   .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
   .card h3 { font-size: 17px; margin-bottom: 6px; }
@@ -78,14 +131,15 @@
     padding: 14px 16px; overflow-x: auto; margin: 10px 0; font-family: Consolas, monospace; font-size: 14px; color: #E2E8F0; position: relative;
   }
   .copy { position: absolute; top: 8px; right: 8px; background: rgba(255,255,255,.08); color: var(--text); border: 1px solid var(--line); border-radius: 8px; padding: 3px 10px; cursor: pointer; font: 12px Inter, sans-serif; }
-  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+  .two > * { min-width: 0; }
   .note { border-inline-start: 3px solid var(--cyan); padding: 10px 16px; background: rgba(6,182,212,.08); border-radius: 8px; color: var(--muted); margin-top: 16px; }
   footer { padding: 28px var(--gutter) 40px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); margin-top: 48px; }
   [data-en] { display: none; }
   html[lang="en"] [data-fa] { display: none; }
   html[lang="en"] [data-en] { display: revert; }
-  @media (max-width: 1100px) { .gallery, .grid { grid-template-columns: 1fr 1fr; } }
-  @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } }
+  @media (max-width: 1100px) { .gallery, .grid, .themes-grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 640px) { .grid, .themes-grid { grid-template-columns: 1fr; } .modal-box { padding: 16px; } }
   @media (max-width: 900px) {
     header, main, footer { padding-left: var(--gutter); padding-right: var(--gutter); }
     .hero, .two { grid-template-columns: 1fr; }
@@ -122,6 +176,54 @@
       <p class="alt"><span data-fa>یا فقط</span><span data-en>or just</span> <a href="download/sub.html" download="sub.html">sub.html</a> <small dir="ltr">(88 KB)</small></p>
     </div>
     <img class="shot" src="img/cover.png" alt="3X-UI Sub Theme" width="1280" height="640">
+  </section>
+
+  <section id="themes">
+    <h2 data-fa>قالب‌ها (روی هر قالب کلیک کنید)</h2>
+    <h2 data-en>Themes (click any theme)</h2>
+    <div class="themes-grid">
+      <button type="button" class="theme-card" data-theme-id="classic">
+        <img class="theme-thumb" src="img/desktop-dark-fa.png" alt="Classic Theme" loading="lazy">
+        <div class="theme-body">
+          <div class="theme-head">
+            <span class="theme-name">Classic</span>
+            <span class="theme-tag" data-fa>نسخه پیش‌فرض</span>
+            <span class="theme-tag" data-en>Default</span>
+          </div>
+          <p class="theme-desc" data-fa>قالب اصلی و کلاسیک شیشه‌ای تیره با طیف فیروزه‌ای-زمردی و تمرکز روی خوانایی و سرعت.</p>
+          <p class="theme-desc" data-en>The original dark glass theme with cyan-emerald accents focused on clarity and speed.</p>
+          <span class="theme-cta"><span data-fa>مشاهده تصویر، دستور نصب و دانلود ←</span><span data-en>View preview, install command &amp; download →</span></span>
+        </div>
+      </button>
+
+      <button type="button" class="theme-card" data-theme-id="liquid-glass">
+        <img class="theme-thumb" src="img/theme-liquid-glass.png" alt="Liquid Glass Theme" loading="lazy">
+        <div class="theme-body">
+          <div class="theme-head">
+            <span class="theme-name">Liquid Glass</span>
+            <span class="theme-tag is-liquid" data-fa>شیشه مایع · VisionOS</span>
+            <span class="theme-tag is-liquid" data-en>Spatial · VisionOS</span>
+          </div>
+          <p class="theme-desc" data-fa>شیشه‌های فوق‌شفاف با بازتاب نور لبه‌ها، هدر و تب‌های کپسولی شناور و رینگ درخشان آبی یخی.</p>
+          <p class="theme-desc" data-en>Ultra-clear optical glass with specular rim lighting, floating pill chrome, and glowing icy-blue accents.</p>
+          <span class="theme-cta"><span data-fa>مشاهده تصویر، دستور نصب و دانلود ←</span><span data-en>View preview, install command &amp; download →</span></span>
+        </div>
+      </button>
+
+      <button type="button" class="theme-card" data-theme-id="aurora-frost">
+        <img class="theme-thumb" src="img/theme-aurora-frost.png" alt="Aurora Frost Theme" loading="lazy">
+        <div class="theme-body">
+          <div class="theme-head">
+            <span class="theme-name">Aurora Frost</span>
+            <span class="theme-tag is-aurora" data-fa>شفق شیشه‌ای</span>
+            <span class="theme-tag is-aurora" data-en>Aurora Glass</span>
+          </div>
+          <p class="theme-desc" data-fa>پس‌زمینه شفق قطبی متحرک نرم پشت کارت‌های شیشه‌ای مات با نوار نوری گرادیانت و پالت بنفش-فیروزه‌ای.</p>
+          <p class="theme-desc" data-en>Flowing Northern Lights mesh behind frosted glass cards with iridescent top borders and violet-cyan palette.</p>
+          <span class="theme-cta"><span data-fa>مشاهده تصویر، دستور نصب و دانلود ←</span><span data-en>View preview, install command &amp; download →</span></span>
+        </div>
+      </button>
+    </div>
   </section>
 
   <h2 data-fa>ویژگی‌ها</h2>
@@ -169,11 +271,18 @@
   </div>
 
   <section id="demo">
-  <h2 data-fa>دموی زنده (داده‌ی ساختگی)</h2>
-  <h2 data-en>Live demo (fake data)</h2>
+  <div class="demo-bar">
+    <h2 data-fa>دموی زنده (داده‌ی ساختگی)</h2>
+    <h2 data-en>Live demo (fake data)</h2>
+    <div class="demo-pills" role="group" aria-label="Theme">
+      <button type="button" class="demo-pill on" data-demo-theme="classic">Classic</button>
+      <button type="button" class="demo-pill" data-demo-theme="liquid-glass">Liquid Glass</button>
+      <button type="button" class="demo-pill" data-demo-theme="aurora-frost">Aurora Frost</button>
+    </div>
+  </div>
   <iframe class="demo" id="demo-frame" src="demo/" title="Live demo" loading="lazy"></iframe>
-  <p class="note" data-fa>دمو را <a href="demo/?lang=fa">در صفحه‌ی کامل</a> هم می‌توانید باز کنید. دکمه‌ها در دمو به سروری وصل نیستند.</p>
-  <p class="note" data-en>You can also open the demo <a href="demo/?lang=en">full page</a>. The demo's buttons are not connected to a server.</p>
+  <p class="note" data-fa>دمو را <a id="demo-full-fa" href="demo/?lang=fa">در صفحه‌ی کامل</a> هم می‌توانید باز کنید. دکمه‌ها در دمو به سروری وصل نیستند.</p>
+  <p class="note" data-en>You can also open the demo <a id="demo-full-en" href="demo/?lang=en">full page</a>. The demo's buttons are not connected to a server.</p>
   </section>
 
   <h2 data-fa>نصب</h2>
@@ -206,6 +315,24 @@ curl -fsSL -o /etc/x-ui/sub-theme/sub.html https://raw.githubusercontent.com/Plu
   <p class="note" data-en>This is an unofficial template, not part of the 3x-ui project. Clear the same setting to go back to the default page.</p>
 </main>
 
+<div class="modal-bg" id="theme-modal" role="dialog" aria-modal="true" aria-labelledby="tm-title">
+  <div class="modal-box">
+    <div class="modal-top">
+      <h3 id="tm-title"></h3>
+      <button type="button" class="modal-close" id="tm-close" aria-label="Close">&times;</button>
+    </div>
+    <img class="modal-img" id="tm-img" src="" alt="">
+    <p class="modal-desc" id="tm-desc"></p>
+    <div class="modal-label"><span data-fa>دستور نصب روی سرور (جایگزین sub.html می‌شود):</span><span data-en>Server install command (saves as sub.html):</span></div>
+    <pre><button class="copy" type="button" id="tm-copy">Copy</button><span id="tm-cmd"></span></pre>
+    <div class="modal-actions">
+      <a class="btn primary" id="tm-dl-zip" href="" download><span data-fa>دانلود ZIP</span><span data-en>Download ZIP</span></a>
+      <a class="btn" id="tm-dl-html" href="" download="sub.html"><span data-fa>دانلود فایل sub.html</span><span data-en>Download sub.html</span></a>
+      <a class="btn" id="tm-demo" href="" target="_blank" rel="noopener"><span data-fa>دموی زنده ↗</span><span data-en>Live demo ↗</span></a>
+    </div>
+  </div>
+</div>
+
 <footer>
   <span data-fa>ساخته‌شده توسط <a href="https://corenetbase.com/">PLUS98IR</a> · متن‌باز با مجوز MIT</span>
   <span data-en>Made by <a href="https://corenetbase.com/">PLUS98IR</a> · Open source, MIT license</span>
@@ -214,19 +341,117 @@ curl -fsSL -o /etc/x-ui/sub-theme/sub.html https://raw.githubusercontent.com/Plu
 <script>
   (function () {
     var root = document.documentElement, frame = document.getElementById('demo-frame');
+    var THEMES = {
+      classic: {
+        name: 'Classic',
+        tagFa: 'نسخه پیش‌فرض', tagEn: 'Default', tagCls: '',
+        descFa: 'قالب اصلی و کلاسیک شیشه‌ای تیره با طیف فیروزه‌ای-زمردی و تمرکز روی خوانایی و سرعت.',
+        descEn: 'The original dark glass theme with cyan-emerald accents focused on clarity and speed.',
+        img: 'img/desktop-dark-fa.png',
+        rawUrl: 'https://raw.githubusercontent.com/Plus98ir/3X-UI-Sub-Theme/main/sub.html',
+        dlZip: 'download/3X-UI-Sub-Theme.zip',
+        zipName: '3X-UI-Sub-Theme.zip',
+        dlHtml: 'download/sub.html',
+        demoBase: 'demo/'
+      },
+      'liquid-glass': {
+        name: 'Liquid Glass',
+        tagFa: 'شیشه مایع · VisionOS', tagEn: 'Spatial · VisionOS', tagCls: 'is-liquid',
+        descFa: 'شیشه‌های فوق‌شفاف با بازتاب نور لبه‌ها، هدر و تب‌های کپسولی شناور و رینگ درخشان آبی یخی.',
+        descEn: 'Ultra-clear optical glass with specular rim lighting, floating pill chrome, and glowing icy-blue accents.',
+        img: 'img/theme-liquid-glass.png',
+        rawUrl: 'https://raw.githubusercontent.com/Plus98ir/3X-UI-Sub-Theme/main/themes/liquid-glass/sub.html',
+        dlZip: 'download/3X-UI-Sub-Theme-liquid-glass.zip',
+        zipName: '3X-UI-Sub-Theme-liquid-glass.zip',
+        dlHtml: 'download/liquid-glass/sub.html',
+        demoBase: 'demo/liquid-glass/'
+      },
+      'aurora-frost': {
+        name: 'Aurora Frost',
+        tagFa: 'شفق شیشه‌ای', tagEn: 'Aurora Glass', tagCls: 'is-aurora',
+        descFa: 'پس‌زمینه شفق قطبی متحرک نرم پشت کارت‌های شیشه‌ای مات با نوار نوری گرادیانت و پالت بنفش-فیروزه‌ای.',
+        descEn: 'Flowing Northern Lights mesh behind frosted glass cards with iridescent top borders and violet-cyan palette.',
+        img: 'img/theme-aurora-frost.png',
+        rawUrl: 'https://raw.githubusercontent.com/Plus98ir/3X-UI-Sub-Theme/main/themes/aurora-frost/sub.html',
+        dlZip: 'download/3X-UI-Sub-Theme-aurora-frost.zip',
+        zipName: '3X-UI-Sub-Theme-aurora-frost.zip',
+        dlHtml: 'download/aurora-frost/sub.html',
+        demoBase: 'demo/aurora-frost/'
+      }
+    };
+
+    var curLang = 'fa', curDemo = 'classic', openThemeId = null;
+
+    function syncDemo() {
+      var t = THEMES[curDemo] || THEMES.classic;
+      var url = t.demoBase + '?lang=' + curLang;
+      frame.src = url;
+      document.getElementById('demo-btn').href = url;
+      var faLink = document.getElementById('demo-full-fa');
+      var enLink = document.getElementById('demo-full-en');
+      if (faLink) faLink.href = t.demoBase + '?lang=fa';
+      if (enLink) enLink.href = t.demoBase + '?lang=en';
+      document.querySelectorAll('[data-demo-theme]').forEach(function (b) {
+        b.classList.toggle('on', b.dataset.demoTheme === curDemo);
+      });
+    }
+
+    function fillModal(id) {
+      var t = THEMES[id];
+      if (!t) return;
+      openThemeId = id;
+      var isFa = curLang === 'fa';
+      document.getElementById('tm-title').innerHTML =
+        t.name + ' <span class="theme-tag ' + t.tagCls + '">' + (isFa ? t.tagFa : t.tagEn) + '</span>';
+      var img = document.getElementById('tm-img');
+      img.src = t.img;
+      img.alt = t.name;
+      document.getElementById('tm-desc').textContent = isFa ? t.descFa : t.descEn;
+      document.getElementById('tm-cmd').textContent =
+        'mkdir -p /etc/x-ui/sub-theme\ncurl -fsSL -o /etc/x-ui/sub-theme/sub.html ' + t.rawUrl;
+      var dlZip = document.getElementById('tm-dl-zip');
+      dlZip.href = t.dlZip;
+      dlZip.setAttribute('download', t.zipName);
+      var dlHtml = document.getElementById('tm-dl-html');
+      dlHtml.href = t.dlHtml;
+      document.getElementById('tm-demo').href = t.demoBase + '?lang=' + curLang;
+    }
+
+    var modal = document.getElementById('theme-modal');
+    function openModal(id) {
+      fillModal(id);
+      modal.classList.add('open');
+      document.getElementById('tm-close').focus();
+    }
+    function closeModal() {
+      modal.classList.remove('open');
+      openThemeId = null;
+    }
+
     function set(lang) {
+      curLang = lang;
       root.lang = lang;
       root.dir = lang === 'fa' ? 'rtl' : 'ltr';
       document.querySelectorAll('[data-lang]').forEach(function (b) { b.classList.toggle('on', b.dataset.lang === lang); });
       try { localStorage.setItem('lang', lang); } catch (e) {}
-      frame.src = 'demo/?lang=' + lang;
-      document.getElementById('demo-btn').href = 'demo/?lang=' + lang;
+      syncDemo();
+      if (openThemeId) fillModal(openThemeId);
     }
+
     var saved = null;
     try { saved = localStorage.getItem('lang'); } catch (e) {}
     var q = new URLSearchParams(location.search).get('lang');
     set(q || saved || ((navigator.language || '').indexOf('fa') === 0 ? 'fa' : 'en'));
     document.querySelectorAll('[data-lang]').forEach(function (b) { b.addEventListener('click', function () { set(b.dataset.lang); }); });
+    document.querySelectorAll('[data-demo-theme]').forEach(function (b) {
+      b.addEventListener('click', function () { curDemo = b.dataset.demoTheme; syncDemo(); });
+    });
+    document.querySelectorAll('[data-theme-id]').forEach(function (card) {
+      card.addEventListener('click', function () { openModal(card.dataset.themeId); });
+    });
+    document.getElementById('tm-close').addEventListener('click', closeModal);
+    modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && modal.classList.contains('open')) closeModal(); });
     document.querySelectorAll('.copy').forEach(function (b) {
       b.addEventListener('click', function () {
         var text = Array.prototype.filter.call(b.parentNode.childNodes, function (n) { return n !== b; })
