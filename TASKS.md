@@ -1,8 +1,8 @@
 # 3X-UI-Sub-Theme — TASKS.md
-_Updated 2026-11-11_
+_Updated 2026-12-19_
 
 ## Now
-- [ ] Sadeq to check on corenetbase.com/3X-UI-Sub-Theme/: "Download ZIP" downloads, "or just sub.html" downloads, "Live demo ↗" opens the demo in a new tab (FA + EN). Hard refresh (Ctrl+F5) if the old page shows.
+- [ ] Sadeq to check on corenetbase.com/3X-UI-Sub-Theme/: Themes section (Classic, Liquid Glass, Aurora Frost), theme click modal (preview image, `curl` install command, ZIP + `sub.html` download, live demo), and `#demo` theme switcher pills (FA + EN). Hard refresh (Ctrl+F5) if the old page shows.
 
 ## Next
 - [x] Saila's Import button tested on a real phone (2026-11-11): the intent works and adds the sub. Two Saila-side bugs found (duplicate sub → "Import subscription failed"; new sub shows only after reopening the app) + a sort-subs request: written in `H:/Cloude/Saila/TASKS.md`, fix there, nothing to change in sub.html.
